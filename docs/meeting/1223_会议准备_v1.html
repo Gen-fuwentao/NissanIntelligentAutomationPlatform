@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12/23 日産様 打合せ 準備ノート（AS RFQ To-Be）</title>
+<style>
+  :root { --ink:#16202e; --muted:#5b6778; --line:#d9e0ea; --bg:#f5f7fb; --card:#fff; --acc:#1d4ed8;
+          --ok:#15803d; --okbg:#e8f6ec; --part:#b45309; --partbg:#fdf3e1; --open:#b91c1c; --openbg:#fdeaea; --zhbg:#f7f9fc; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font-family:"Segoe UI","Yu Gothic UI","Meiryo","Microsoft YaHei","PingFang SC",sans-serif; font-size:14.5px; line-height:1.7; }
+  header { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line);
+           display:flex; align-items:center; gap:10px 14px; flex-wrap:wrap; padding:12px 22px 10px; }
+  h1 { font-size:19px; margin:0 auto 0 0; font-weight:700; letter-spacing:.2px; }
+  h1 small { display:block; font-size:12px; color:var(--muted); font-weight:500; margin-top:2px; }
+  .ctrl { flex-basis:100%; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  button { white-space:nowrap; font:inherit; font-size:12.5px; border:1px solid var(--line); background:#fff; color:var(--ink);
+           border-radius:999px; padding:6px 12px; cursor:pointer; }
+  button:hover { border-color:#9fb0c6; }
+  .seg { display:flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; background:#fff; flex-wrap:wrap; }
+  .seg button { border:0; border-radius:0; padding:6px 12px; }
+  .seg button.on { background:#16202e; color:#fff; }
+  #q { font:inherit; font-size:13px; border:1px solid var(--line); border-radius:999px; padding:6px 14px; min-width:220px; margin-left:auto; background:#fff; color:var(--ink); }
+  main { max-width:1500px; margin:0 auto; padding:16px 22px 60px; }
+  h2 { font-size:16px; margin:26px 0 10px; padding-left:10px; border-left:4px solid var(--ink); }
+  h2:first-child { margin-top:4px; }
+  .lead { color:var(--muted); font-size:13.5px; margin:0 0 12px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:0 0 12px; }
+  .card.hide { display:none; }
+  .hd { display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; margin-bottom:8px; }
+  .no { flex:none; display:inline-flex; align-items:center; justify-content:center; min-width:34px; height:26px; padding:0 9px; border-radius:999px;
+        background:#16202e; color:#fff; font-size:12.5px; font-weight:700; }
+  .ttl { font-weight:700; font-size:15px; }
+  .tag { font-size:12px; padding:2px 9px; border-radius:999px; background:#eef2f8; color:#33435a; white-space:nowrap; }
+  .tag.ok { background:var(--okbg); color:var(--ok); } .tag.part { background:var(--partbg); color:var(--part); } .tag.open { background:var(--openbg); color:var(--open); }
+  .tag.opt { background:#f1ecfb; color:#5b3fa6; }
+  .time { margin-left:auto; color:var(--muted); font-size:12.5px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:6px 0; }
+  .pair > div { display:flex; gap:8px; align-items:flex-start; border-radius:10px; padding:8px 10px; min-width:0; }
+  .pair > .ja { background:#fff; border:1px solid var(--line); }
+  .pair > .zh { background:var(--zhbg); border:1px solid #e6ebf3; }
+  .pair > div > div { min-width:0; overflow-wrap:anywhere; }
+  .lg { flex:none; font-size:11px; font-weight:700; width:20px; height:20px; border-radius:6px; display:inline-flex; align-items:center; justify-content:center; margin-top:3px; }
+  .ja > .lg { background:#16202e; color:#fff; } .zh > .lg { background:#dfe6f1; color:#33435a; }
+  .pair ul { margin:0; padding-left:18px; } .pair li { margin:2px 0; }
+  .pair.say > .ja { font-size:17px; line-height:2; border-color:#b9c6da; }
+  .pair.say > .zh { font-size:14.5px; }
+  .pair.q > div { font-weight:700; }
+  .pair.small > div { font-size:13px; color:#33435a; }
+  .lab { font-size:12px; color:var(--muted); font-weight:700; margin:10px 0 0; letter-spacing:.3px; }
+  code { font-family:Consolas,"Cascadia Mono",monospace; font-size:.92em; background:#eef2f8; padding:1px 5px; border-radius:5px; }
+  body.m-zh .ja, body.m-zh .sep, body.m-ja .zh, body.m-ja .sep { display:none !important; }
+  body.m-zh .pair, body.m-ja .pair { grid-template-columns:1fr; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:12px; }
+  .stat { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .big { font-size:26px; font-weight:700; line-height:1.2; }
+  table { border-collapse:collapse; width:100%; font-size:13.5px; }
+  th, td { border-bottom:1px solid var(--line); padding:7px 9px; text-align:left; vertical-align:top; }
+  th { font-size:12.5px; color:var(--muted); font-weight:700; }
+  .none { color:var(--muted); padding:30px 0; text-align:center; }
+  @media (max-width:900px) { .pair { grid-template-columns:1fr; } #q { margin-left:0; flex:1; } }
+  @media print { header { position:static; } #q, #langs { display:none; } .card { break-inside:avoid; } }
+</style>
+</head>
+<body class="m-both">
+<header>
+  <h1>12/23 日産様 打合せ 準備ノート<small>AS RFQ To-Be ・ 日本語 / 中文 ・ 台本 / 確認事項 / 想定問答 / 用語解説 / 模擬審査 / まとめ</small></h1>
+  <div class="ctrl">
+    <div class="seg" id="tabs"></div>
+    <div class="seg" id="langs">
+      <button data-m="both">日中 対照</button><button data-m="ja">日本語</button><button data-m="zh">中文</button>
+    </div>
+    <input id="q" type="search" placeholder="検索 / 搜索（当前标签页）" aria-label="検索 / 搜索">
+  </div>
+</header>
+<main id="view"></main>
+<script>
+const DATA = {};
+// Speaking script. Text pairs are [zh, ja]; long text uses zh / ja fields. min = minutes when read aloud.
+DATA.script = {
+  intro: [
+    "左边的日文是要说的话，右边的中文是意思。A 部分是正式说明（看架构图），B 部分是各时序图和 API 标签页的逐步讲解，被问到或时间够时再用，不必全部读。〇〇 处换成自己的名字。",
+    "左の日本語が話す内容、右の中国語がその意味です。A はアーキテクチャ図を使った本編、B は各シーケンス図と API タブの手順ごとの説明で、質問されたときや時間があるときに使います。〇〇 は自分の名前に置き換えます。"
+  ],
+  parts: [
+    {
+      id: "A",
+      t: ["A. 正式说明（架构图）", "A. 本編（アーキテクチャ図）"],
+      lead: ["打开架构 HTML 的「アーキテクチャ図」标签页，从头讲到尾。", "アーキテクチャ HTML の「アーキテクチャ図」タブを開いて、最初から最後まで説明します。"],
+      secs: [
+        {
+          t: ["开场", "はじめに"], min: 0.5,
+          cue: ["架构 HTML，「アーキテクチャ図」标签页，语言选日本語。", "アーキテクチャ HTML の「アーキテクチャ図」タブ。言語は日本語。"],
+          ja: "本日はお時間をいただき、ありがとうございます。Genpact の〇〇です。本日は、AS RFQ To-Be プラットフォームの技術アーキテクチャをご説明します。内容は 3 つです。1 つ目は全体構成、2 つ目は 12 月 21 日にいただいたご指摘への対応、3 つ目は確認させていただきたい事項です。説明は 10 分ほどで、その後にご質問をお受けします。",
+          zh: "感谢各位今天抽出时间。我是 Genpact 的〇〇。今天说明 AS RFQ To-Be 平台的技术架构。内容有 3 点：第一是整体结构，第二是对 12 月 21 日各位指出问题的对应，第三是想请各位确认的事项。说明大约 10 分钟，之后请各位提问。"
+        },
+        {
+          t: ["整体结构", "全体構成"], min: 1,
+          cue: ["用鼠标依次指 5 个区域：左上、上中、右上、中间大框、右侧。", "マウスで 5 つの領域を順に指す：左上、上の中央、右上、中央の大きな枠、右側。"],
+          ja: "まず全体像です。画面は 5 つの領域に分かれています。左上が利用者、上の中央が日産様の Microsoft 365、右上が GTOP、中央の大きな枠が AWS の NEXUS 環境、右側が日産 VDI です。\nGenpact の担当者は、各自の日産 VDI のブラウザからプラットフォームを利用します。プラットフォームは NEXUS の A2-1 テンプレートの上で動きます。メールと SharePoint は Microsoft Graph API 経由で読み書きします。見積書の PDF と Excel は、AI がデータを読み取り、基準ルールライブラリと照合して検証します。GTOP には API がないため、VDI 上の RPA が画面を操作し、結果を API でプラットフォームに登録します。",
+          zh: "先看整体。画面分成 5 个区域：左上是使用者，上方中间是日产的 Microsoft 365，右上是 GTOP，中间的大框是 AWS 的 NEXUS 环境，右侧是日产 VDI。\nGenpact 的业务人员在各自的日产 VDI 上用浏览器使用平台。平台运行在 NEXUS 的 A2-1 模板上。邮件和 SharePoint 通过 Microsoft Graph API 读写。报价单的 PDF 和 Excel 文件由 AI 读出其中的数据，再和基准规则库对比、校验。GTOP 没有 API，所以由 VDI 上的 RPA 操作画面，再通过 API 把结果登记到平台。"
+        },
+        {
+          t: ["看图的规则和箭头的修改", "図の見方と矢印の修正"], min: 0.75,
+          cue: ["指右上角的图例（实线、虚线）。", "右上の凡例（実線・点線）を指す。"],
+          ja: "図の見方です。前回、氏家様・伊藤様からご指摘いただいたとおり、矢印はすべて「接続を開始する側から相手へ」の片方向に統一しました。応答は描いていません。点線は SAML の信頼関係で、サーバ同士が直接通信するものではありません。凡例にも記載しています。",
+          zh: "说明一下图的看法。按上次氏家先生、伊藤先生指出的，所有箭头都统一成“发起连接的一方 → 对方”的单向线，不画响应。虚线表示 SAML 的信任关系，不是服务器之间的直接通信。图例里也写了。"
+        },
+        {
+          t: ["使用者", "利用者"], min: 0.5, opt: true,
+          cue: ["指左上「People」区域的 3 个框。", "左上の「People」の 3 つの箱を指す。"],
+          ja: "プラットフォームにサインインするのは、Genpact の Business User と Admin の 2 つのロールだけです。日産様の Buyer はメールのやり取りのみで、SAM は承認依頼のメールを受け取り、GTOP の画面で承認します。どちらもプラットフォームにはサインインしません。",
+          zh: "登录平台的只有 Genpact 的 Business User 和 Admin 两种角色。日产的 Buyer 只通过邮件往来；SAM 收到审批请求邮件后，在 GTOP 画面上审批。两者都不登录平台。"
+        },
+        {
+          t: ["NEXUS 共通服务和登录", "NEXUS 共通サービスとサインイン"], min: 1.5,
+          cue: ["先指左侧「shared-services (NEXUS)」的 3 个框，再指从「Genpact ユーザー」出来的两条线。需要细讲时切到「サインイン」标签页（B-1）。", "左の「shared-services (NEXUS)」の 3 つの箱、次に「Genpact ユーザー」から出る 2 本の線を指す。詳しく説明するときは「サインイン」タブ（B-1）に切り替える。"],
+          ja: "左側は NEXUS の共通サービスで、こちらでは構築しません。箱は 3 つです。一番上は URL と証明書で、Front 用と Back 用の 2 つのサブドメインを使います。真ん中が NEXUS 共通認証で、中身は Cognito と IAM Identity Center です。一番下が GD IDP で、ユーザーが日産の ID・パスワードと MFA でサインインする場所です。\nサインインの流れは A2-1 資料の手順どおりです。ブラウザが Front ALB にアクセスすると、ALB が Cognito にサインイン済みかを確認します。未サインインの場合、ブラウザは Cognito、IAM Identity Center を経て GD IDP の画面に移動し、そこでサインインします。結果は SAML 2.0 で Cognito に戻り、Cognito がトークンを発行します。アプリ側はログイン画面を持たず、パスワードも扱いません。",
+          zh: "左侧是 NEXUS 的共通服务，不由我们搭建。一共 3 个框。最上面是 URL 和证书，使用前端用、后端用两个子域名。中间是 NEXUS 共通认证，里面是 Cognito 和 IAM Identity Center。最下面是 GD IDP，是用户用日产 ID、密码和 MFA 登录的地方。\n登录流程按 A2-1 资料的步骤：浏览器访问 Front ALB，ALB 向 Cognito 确认是否已登录。未登录时，浏览器经 Cognito、IAM Identity Center 跳到 GD IDP 的页面，在那里登录。结果用 SAML 2.0 交回 Cognito，由 Cognito 签发令牌。应用侧没有登录画面，也不接触密码。",
+          tip: ["GD IDP 不在「NEXUS 共通認証」框里，是单独的框。IAM Identity Center 和 Cognito 之间的细节以 NEXUS 资料为准，被追问时说“NEXUS の仕様に従います。確認中です”。", "GD IDP は「NEXUS 共通認証」の箱の中ではなく、別の箱です。IAM Identity Center と Cognito の間の詳細は NEXUS 資料に従うため、聞かれたら「NEXUS の仕様に従います。確認中です」と答えます。"]
+        },
+        {
+          t: ["画面调用 API 的路线", "画面から API を呼ぶ経路"], min: 1.5,
+          cue: ["从「Genpact ユーザー」沿着线指到 ALB（Back）→ VPC Endpoint → API Gateway → NLB → Backend。需要细讲时切到「Web UI → API」标签页（B-2）。", "「Genpact ユーザー」から ALB（Back）→ VPC Endpoint → API Gateway → NLB → Backend の順に線をたどる。詳しく説明するときは「Web UI → API」タブ（B-2）。"],
+          ja: "次に、画面から API を呼ぶ経路です。サインイン後、ブラウザ上の React は Frontend からトークンを受け取り、そのトークンを付けて Back 用サブドメインを呼びます。経路は Back ALB、VPC エンドポイント、Private API Gateway、NLB、Backend ECS の順です。この多層構成は A2-1 テンプレートの標準で、こちらで追加したものではありません。\nAPI Gateway がトークンを検証し、不正なリクエストは Backend に届きません。Backend は Verified Permissions でロールごとの権限を判定します。認証は NEXUS、認可はアプリ側、という分担です。\nなお、画面と API はサブドメインが異なるため、クロスオリジンになります。API Gateway で CORS を設定し、許可するオリジンは Front 用サブドメインだけにします。",
+          zh: "接下来是画面调用 API 的路线。登录后，浏览器里的 React 从 Frontend 拿到令牌，带着令牌调用后端子域名。路线依次是 Back ALB、VPC Endpoint、私有 API Gateway、NLB、Backend ECS。这个多层结构是 A2-1 模板的标准，不是我们加的。\nAPI Gateway 检查令牌，非法请求到不了 Backend。Backend 用 Verified Permissions 判断各角色的权限。分工是：认证归 NEXUS，授权归应用侧。\n另外，画面和 API 的子域名不同，属于跨域。在 API Gateway 设置 CORS，只允许前端子域名这一个来源。"
+        },
+        {
+          t: ["RPA", "RPA"], min: 1.5,
+          cue: ["指右侧「Nissan VDI」里的 RPA Runner 和它出来的两条线（トークン取得、API 呼び出し），再指上面去 GTOP 的线。需要细讲时切到「RPA → API」标签页（B-3）。", "右の「Nissan VDI」の RPA Runner と、そこから出る 2 本の線（トークン取得・API 呼び出し）、上の GTOP への線を指す。詳しく説明するときは「RPA → API」タブ（B-3）。"],
+          ja: "続いて RPA です。前回ご質問をいただいた部分です。RPA は日産 VDI 上の UiPath で、GTOP の画面作業を行います。担当者が VDI にログインしてロボットを起動する有人実行で、Orchestrator は使いません。通信は VDI から AWS への片方向だけで、AWS から VDI へ接続することはありません。\nRPA からは線が 2 本出ています。1 本目は Cognito からトークンを取得する線、2 本目はそのトークンを付けて Back ALB 経由で API を呼ぶ線です。入口が Back ALB なのは、A2-1 で Private API Gateway に入る唯一の入口だからで、ブラウザの React と同じ経路です。Front ALB と Frontend は経由しません。\n処理は 3 種類です。GTOP データ取得、RFQ 発行、RFQ 承認で、ロボットが API から 1 件ずつ取り出し、結果を API で登録します。RPA が呼べるのは RPA 用の API だけです。",
+          zh: "接着是 RPA，也就是上次被问到的部分。RPA 是日产 VDI 上的 UiPath，负责 GTOP 的画面操作。运行方式是有人运行：业务人员登录 VDI 后启动机器人，不使用 Orchestrator。通信只有 VDI → AWS 一个方向，AWS 不会连 VDI。\nRPA 出来两条线：第一条是向 Cognito 取令牌，第二条是带着令牌经 Back ALB 调用 API。入口是 Back ALB，因为它是 A2-1 里进入私有 API Gateway 的唯一入口，和浏览器里 React 的路线相同。不经过 Front ALB 和 Frontend。\n处理分 3 类：GTOP 数据获取、RFQ 发行、RFQ 审批。机器人每次从 API 领取 1 件，再通过 API 登记结果。RPA 只能调用 RPA 用的 API。",
+          tip: ["RPA → Cognito 取令牌这条线是我方提案，A2-1 资料里没有。不要说成“已确定”，放到最后的确认事项里问。", "RPA → Cognito のトークン取得はこちらの提案で、A2-1 資料にはありません。「決定済み」とは言わず、最後の確認事項で質問します。"]
+        },
+        {
+          t: ["Microsoft 365（Graph）", "Microsoft 365（Graph）"], min: 1.25,
+          cue: ["指上方「Nissan Microsoft 365 tenant」区域，再指 Backend 往上的两条线（Graph API、トークン発行・更新）。需要细讲时切到「Graph シーケンス図」标签页（B-4～B-10）。", "上の「Nissan Microsoft 365 tenant」と、Backend から上に出る 2 本の線（Graph API・トークン発行・更新）を指す。詳しく説明するときは「Graph シーケンス図」タブ（B-4～B-10）。"],
+          ja: "Microsoft 365 との連携です。Microsoft Graph API を呼ぶのは Backend だけです。方向は AWS から Microsoft 365 への片方向で、すべて HTTPS 443 です。宛先は graph.microsoft.com と login.microsoftonline.com の 2 つだけです。Microsoft 365 側から AWS へ接続することはなく、Webhook は使いません。メールは Worker が定期的に差分で取得します。\nアクセスはサービスアカウントによる委任アクセスで、権限は 4 つです。共有メールボックスの読み書き、共有メールボックスからの送信、SharePoint サイトの読み書き、トークン更新用の offline_access です。実際にアクセスできるのは、サービスアカウントを追加した共有メールボックスと AS 専用サイトだけです。\nサービスアカウントのパスワードは 60 日ごとに変更されるため、変更後は Admin が画面から再度サインインして復旧します。7 日前に通知し、失効したときはアラームを出します。その間のメールは失われません。",
+          zh: "这是和 Microsoft 365 的对接。调用 Microsoft Graph API 的只有 Backend。方向只有 AWS → Microsoft 365，全部是 HTTPS 443。目的地只有 graph.microsoft.com 和 login.microsoftonline.com 两个。Microsoft 365 不会主动连 AWS，不使用 Webhook；邮件由 Worker 定时增量读取。\n访问方式是通过服务账号的委托访问，权限有 4 个：共享邮箱的读写、从共享邮箱发信、SharePoint 站点的读写、刷新令牌用的 offline_access。实际能访问的只有加入了服务账号的共享邮箱和 AS 专用站点。\n服务账号的密码每 60 天变更一次，变更后由 Admin 在画面上重新登录恢复。提前 7 天通知，失效时发告警，期间的邮件不会丢。",
+          tip: ["不要提“应用权限”或“条件访问例外”，这两个已定为不采用。出站路线（NAT 还是代理）还没定，放到确认事项里问。", "「アプリケーション権限」や「条件付きアクセスの例外」には触れません（採用しないと決定済み）。出口の経路（NAT／プロキシ）は未定のため、確認事項で質問します。"]
+        },
+        {
+          t: ["数据和备份", "データとバックアップ"], min: 0.75,
+          cue: ["指右下的「Amazon Aurora PostgreSQL」框和它上面的「TCP 5432（TLS）」标签。", "右下の「Amazon Aurora PostgreSQL」の箱と、その上の「TCP 5432（TLS）」のラベルを指す。"],
+          ja: "データについてです。データベースは Amazon Aurora PostgreSQL で、接続するのは Backend だけです。ポートは 5432、通信は TLS、保存データは KMS で暗号化します。マルチ AZ 構成です。バックアップは、毎日の増分、週 1 回のフル、保持 1 か月とします。見積書とメールのファイル本体は SharePoint に置き、データベースには ID とリンクだけを保存します。",
+          zh: "关于数据。数据库是 Amazon Aurora PostgreSQL，只有 Backend 连接。端口 5432，通信用 TLS，存储数据用 KMS 加密，多可用区结构。备份策略是每天增量、每周全量、保留 1 个月。报价单和邮件的文件本体放在 SharePoint，数据库里只保存 ID 和链接。",
+          tip: ["备份保留期和每周快照的取法要 NEXUS 确认（確認事項 14）。", "バックアップの保持期間と週次スナップショットの取得方法は NEXUS に要確認（確認事項 14）。"]
+        },
+        {
+          t: ["AI 和基准规则库", "AI と基準ルールライブラリ"], min: 0.75, opt: true,
+          cue: ["指下方的「Amazon Bedrock」「Amazon Textract」两个框。", "下の「Amazon Bedrock」「Amazon Textract」の 2 つの箱を指す。"],
+          ja: "AI は Amazon Bedrock と Amazon Textract を使います。どちらも AWS のサービスで、Backend から呼びます。\n見積書の PDF と Excel から、AI がデータを読み取ります。画像 PDF の文字は Textract で読み取り、データの抽出は Bedrock で行います。読み取ったデータは、基準ルールライブラリと照合して検証します。メールの分類にも Bedrock を使います。\n基準ルールライブラリは、事前に用意します。各サプライヤーの 100 種類以上の基準から、AI でルールを抽出し、ライブラリに取り込んでおきます。そのため、検証のたびに AI がその場で判断するのではなく、決まったルールと照合します。\n信頼度が低い結果は、担当者が画面で確認します。",
+          zh: "AI 使用 Amazon Bedrock 和 Amazon Textract。两者都是 AWS 的服务，由 Backend 调用。\nAI 从报价单的 PDF 和 Excel 文件里读出数据：图片 PDF 里的文字用 Textract 识别，数据的提取用 Bedrock。读出的数据再和基准规则库对比、校验。邮件分类也用 Bedrock。\n基准规则库是事先准备好的：用 AI 从各供应商的 100 多种基准中提炼出规则，导入规则库。所以校验时不是 AI 每次临时判断，而是和定好的规则对比。\n置信度低的结果由业务人员在画面上确认。",
+          tip: ["Bedrock 能用的区域和模型还没定（ERB 里是 TBD），被问到时说“確認中です”。规则库这里说“事前にルールを抽出して取り込む”，不要说成“学習”：一说“学習”，对方会追问是不是用日产的数据训练模型。（这里按“只提炼规则、不训练模型”写；如果实际要训练模型，这段要改。）", "Bedrock の利用リージョンとモデルは未定（ERB では TBD）。聞かれたら「確認中です」と答えます。ルールライブラリは「事前にルールを抽出して取り込む」と説明し、「学習」とは言いません。「学習」と言うと、日産様のデータでモデルを学習させるのかと聞かれます。（ここは「ルールの抽出だけで、モデルの学習は行わない」前提で書いています。実際にモデルの学習を行う場合は、この段落の修正が必要です。）"]
+        },
+        {
+          t: ["API 一览和详细设计", "API 一覧と詳細設計"], min: 0.75,
+          cue: ["切到「API 一覧」标签页，往下滚一点；再切到「API 詳細設計」标签页。细讲见 B-11、B-12。", "「API 一覧」タブに切り替えて少しスクロールし、次に「API 詳細設計」タブを開く。詳細は B-11・B-12。"],
+          ja: "API についてです。金様からご指摘いただいた API 一覧を作成しました。全部で 136 本で、RPA 用が 11、業務画面用が 41、マスタが 41、システム管理が 25、Graph 連携管理が 18 です。詳細設計の案も作成済みで、各 API の前提条件、処理、入出力、エラーを記載しています。OpenAPI 3 の定義もあり、API Gateway に登録できる形式です。",
+          zh: "关于 API。按金先生上次指出的，我们做了 API 一览，共 136 条：RPA 用 11、业务画面用 41、主数据 41、系统管理 25、Graph 对接管理 18。详细设计的草案也已完成，写了每个 API 的前提条件、处理、输入输出和错误。另有 OpenAPI 3 定义，可以直接登记到 API Gateway。"
+        },
+        {
+          t: ["想请确认的事项", "確認させていただきたい事項"], min: 1.5,
+          cue: ["切回「アーキテクチャ図」，指带「要確認」标记的线。详细问法见「確認事項」标签页。", "「アーキテクチャ図」に戻り、「要確認」マークの付いた線を指す。質問の文面は「確認事項」タブ。"],
+          ja: "最後に、確認させていただきたい事項です。大きく 4 つあります。\n1 つ目は RPA です。VDI 上で UiPath を有人実行で利用してよいか、VDI から Back ALB と Cognito への通信が許可されるか、RPA 用の M2M クライアントを NEXUS で発行いただけるか、の 3 点です。\n2 つ目は NEXUS の標準に関する点です。Microsoft 365 への出口の経路、Aurora のバックアップ設定、Verified Permissions の利用が必須かどうか、です。\n3 つ目は第 2 期以降の拡張です。共有メールボックスとサイトを順次追加する場合の申請先と手続きを教えてください。\n4 つ目は、稼働時間、RTO・RPO、利用者数などの非機能要件です。\n詳細は一覧にまとめていますので、後ほど共有します。",
+          zh: "最后是想请各位确认的事项，大致有 4 类。\n第一是 RPA：VDI 上能否以有人运行的方式使用 UiPath；VDI 到 Back ALB 和 Cognito 的通信是否允许；NEXUS 能否发放 RPA 用的 M2M 客户端。共 3 点。\n第二是和 NEXUS 标准有关的：去 Microsoft 365 的出站路线、Aurora 的备份设置、Verified Permissions 是否必须使用。\n第三是第二期以后的扩展：逐步追加共享邮箱和站点时，向哪里申请、走什么手续。\n第四是运行时间、RTO、RPO、用户数等非功能要求。\n详细内容已整理成清单，会后发给各位。"
+        },
+        {
+          t: ["结束", "結び"], min: 0.25,
+          cue: ["停在「アーキテクチャ図」标签页。", "「アーキテクチャ図」タブのまま。"],
+          ja: "ご説明は以上です。ご質問、ご指摘をお願いいたします。",
+          zh: "说明到此结束。请各位提问和指正。"
+        }
+      ]
+    },
+    {
+      id: "B",
+      t: ["B. 时序图和 API 标签页的逐步讲解", "B. シーケンス図・API タブの手順ごとの説明"],
+      lead: ["每段对应架构 HTML 的一个标签页（Graph 时序图分 7 段）。图上实线是请求，虚线是响应，黄色框是补充说明。按图从上往下讲。", "各項目がアーキテクチャ HTML のタブ 1 つに対応します（Graph シーケンス図は 7 つに分割）。図の実線は要求、点線は応答、黄色の枠は補足です。上から順に説明します。"],
+      secs: [
+        {
+          t: ["「サインイン」时序图", "「サインイン」シーケンス図"], min: 1.75,
+          cue: ["「サインイン」标签页。从左到右的 5 列：利用者（ブラウザ）、GD IDP、NEXUS 共通認証、ALB（Front）、Frontend ECS。", "「サインイン」タブ。左から 5 列：利用者（ブラウザ）、GD IDP、NEXUS 共通認証、ALB（Front）、Frontend ECS。"],
+          ja: "サインインのシーケンス図です。左から、利用者のブラウザ、GD IDP、NEXUS 共通認証、Front ALB、Frontend ECS の順に並んでいます。実線が要求、点線が応答です。\nまず、ブラウザが Front 用サブドメインにアクセスします。ALB はセッションがないことを確認し、ブラウザを Cognito にリダイレクトします。Cognito は IAM Identity Center を経由して、ブラウザを GD IDP にリダイレクトします。利用者は GD IDP の画面で ID・パスワードと MFA を入力します。\nGD IDP は署名付きの SAML レスポンスを返し、ブラウザがそれを IAM Identity Center と Cognito に渡します。Cognito は認可コードを付けてブラウザを ALB に戻します。ALB は認可コードをトークンに交換し、ID トークンとアクセストークンを受け取ります。\nその後、ALB はセッション Cookie を発行し、リクエストにトークンのヘッダーを付けて Frontend に転送します。最後に Frontend が React の画面を返します。\nポイントは 2 つです。通信はすべてブラウザまたは ALB から始まり、サーバ側から利用者へ接続することはありません。また、プラットフォームにはサインイン処理がなく、パスワードも扱いません。",
+          zh: "这是登录的时序图。从左到右依次是：用户的浏览器、GD IDP、NEXUS 共通认证、Front ALB、Frontend ECS。实线是请求，虚线是响应。\n首先，浏览器访问前端子域名。ALB 确认没有会话，把浏览器重定向到 Cognito。Cognito 经 IAM Identity Center 把浏览器重定向到 GD IDP。用户在 GD IDP 的页面输入 ID、密码和 MFA。\nGD IDP 返回带签名的 SAML 响应，由浏览器交给 IAM Identity Center 和 Cognito。Cognito 带着授权码把浏览器送回 ALB。ALB 用授权码换令牌，拿到 ID 令牌和访问令牌。\n之后，ALB 发放会话 Cookie，在请求上附加令牌的请求头，转给 Frontend。最后 Frontend 返回 React 画面。\n要点有两个：所有通信都从浏览器或 ALB 发起，服务器不会主动连用户；平台没有登录处理，也不接触密码。",
+          tip: ["最下面黄色框写的是：IAM Identity Center ↔ Cognito 的细节按 NEXUS 规格（要确认）。", "一番下の黄色い枠：IAM Identity Center ↔ Cognito の詳細は NEXUS 仕様（要確認）。"]
+        },
+        {
+          t: ["「Web UI → API」时序图", "「Web UI → API」シーケンス図"], min: 1.5,
+          cue: ["「Web UI → API」标签页。5 列：利用者（ブラウザ）、Frontend ECS、Back API 入口（ALB → API Gateway → NLB）、Backend ECS、Verified Permissions。", "「Web UI → API」タブ。5 列：利用者（ブラウザ）、Frontend ECS、Back API 入口（ALB → API Gateway → NLB）、Backend ECS、Verified Permissions。"],
+          ja: "画面から API を呼ぶ流れです。\nまず、ブラウザの React が Frontend に `GET /token` を送り、アクセストークンを受け取ります。トークンは、Frontend のサーバ側で ALB のヘッダーから取り出します。\n次に、ブラウザは Back 用サブドメインに対して、最初に OPTIONS のプリフライトを送ります。これは CORS の確認で、トークンは付きません。API Gateway が、許可するオリジンは Front 用サブドメインだけ、と応答します。\nその後、ブラウザが Bearer トークンを付けて本来のリクエストを送ります。API Gateway がトークンの署名、有効期限、発行者を検証し、問題があれば 401 を返します。問題がなければ、VPC Link と NLB を経由して Backend に転送します。\nBackend は Verified Permissions に、このユーザーとロールがこの操作をしてよいかを問い合わせます。許可された場合だけ Aurora を参照・更新し、監査ログを記録して、JSON を返します。\nトークンの期限が切れた場合は、React が Frontend から取り直します。",
+          zh: "这是画面调用 API 的流程。\n首先，浏览器里的 React 向 Frontend 发 `GET /token`，拿到访问令牌。令牌是 Frontend 在服务器端从 ALB 的请求头里取出来的。\n接着，浏览器先向后端子域名发一个 OPTIONS 预检请求。这是 CORS 的确认，不带令牌。API Gateway 回答：只允许前端子域名这一个来源。\n之后，浏览器带着 Bearer 令牌发送真正的请求。API Gateway 检查令牌的签名、有效期和签发方，有问题就返回 401；没有问题就经 VPC Link 和 NLB 转给 Backend。\nBackend 向 Verified Permissions 询问：这个用户和角色能不能做这个操作。只有允许时才读写 Aurora，记录审计日志，返回 JSON。\n令牌过期时，React 从 Frontend 重新取。"
+        },
+        {
+          t: ["「RPA → API」时序图", "「RPA → API」シーケンス図"], min: 1.5,
+          cue: ["「RPA → API」标签页。5 列：UiPath Robot、NEXUS 共通認証、Back API 入口、Backend ECS、Verified Permissions。", "「RPA → API」タブ。5 列：UiPath Robot、NEXUS 共通認証、Back API 入口、Backend ECS、Verified Permissions。"],
+          ja: "RPA の流れです。\nまず、担当者が VDI にログインし、UiPath Assistant からロボットを起動します。ロボットは、クライアント ID とシークレットを使って Cognito にトークンを要求し、アクセストークンを受け取ります。有効期間は約 1 時間で、期限まで再利用します。\n次に、そのトークンを付けて、Back ALB 経由で処理対象を取得する API を呼びます。例えば RFQ 発行の場合は `POST /api/v1/rpa/rfq-issue/next`（RPA-04）です。API Gateway がトークンと RPA 用のスコープを検証します。Backend は Verified Permissions で、RPA クライアントが RPA 用 API だけを呼べることを確認します。\nそのうえで、対象ステータスの案件を 1 件取り出してロックし、案件データを返します。対象がなければ 204 を返します。\nロボットは GTOP の画面で作業を行い、結果を同じトークンで POST します（RPA-05）。Backend は結果を保存し、案件のステータスを更新して、ロックを解除します。\nGTOP で処理できなかった場合は、失敗を報告する API（RPA-10）を呼びます。ロボットが途中で止まった場合でも、ロックは 30 分で自動的に解除されます。\nクライアント ID とシークレットは、VDI の Windows 資格情報マネージャーに保管します。",
+          zh: "这是 RPA 的流程。\n首先，业务人员登录 VDI，从 UiPath Assistant 启动机器人。机器人用客户端 ID 和密钥向 Cognito 申请令牌，拿到访问令牌。有效期约 1 小时，到期前一直复用。\n接着，带着令牌经 Back ALB 调用领取处理对象的 API。例如 RFQ 发行是 `POST /api/v1/rpa/rfq-issue/next`（RPA-04）。API Gateway 检查令牌和 RPA 用的 scope。Backend 用 Verified Permissions 确认 RPA 客户端只能调用 RPA 用的 API。\n然后，取出 1 件处于对应状态的案件并加锁，返回案件数据。没有对象时返回 204。\n机器人在 GTOP 画面上完成操作，用同一个令牌 POST 结果（RPA-05）。Backend 保存结果，更新案件状态，解除锁。\nGTOP 上处理不了时，调用报告失败的 API（RPA-10）。即使机器人中途停止，锁也会在 30 分钟后自动解除。\n客户端 ID 和密钥保存在 VDI 的 Windows 凭据管理器里。",
+          tip: ["Cognito 的 RPA 用客户端要请 NEXUS 发放（确认事项 3）。讲到这里可以顺带提一句“この点は NEXUS にご確認をお願いしたい事項です”。", "Cognito の RPA 用クライアントは NEXUS に発行をお願いする事項（確認事項 3）。ここで「この点は NEXUS にご確認をお願いしたい事項です」と添えます。"]
+        },
+        {
+          t: ["Graph ①：首次授权（委托访问）", "Graph ①：初回認可（委任アクセス）"], min: 1.5,
+          cue: ["「Graph シーケンス図」标签页，最上面蓝色的一段。8 列：Admin、Backend ECS、Amazon Aurora、Secrets Manager / KMS、CloudWatch、Microsoft Entra ID、Microsoft Graph API、Exchange / SharePoint。", "「Graph シーケンス図」タブの一番上の青い区画。8 列：Admin、Backend ECS、Amazon Aurora、Secrets Manager / KMS、CloudWatch、Microsoft Entra ID、Microsoft Graph API、Exchange / SharePoint。"],
+          ja: "ここからは Microsoft Graph のシーケンス図です。7 つの場面に分かれています。\n1 つ目は初回認可です。Admin が「Graph 接続管理」画面で「接続」をクリックします。Backend が認可用の URL を返し、ブラウザが Entra ID のサインイン画面に移動します。Admin はサービスアカウントでサインインし、MFA を通過します。\nEntra ID は認可コードを付けて、ブラウザを Frontend のコールバック URL に戻します。ブラウザの React が、そのコードを Backend に送ります。\nBackend は Secrets Manager からアプリ証明書を取得し、認可コードと証明書で Entra ID にトークンを要求します。受け取るのは ID トークン、アクセストークン、リフレッシュトークンです。\nBackend は、ID トークンのアカウント名がサービスアカウントであること、4 つのスコープが揃っていることを確認します。違う場合は保存しません。確認できたら、トークンを KMS のデータキーで暗号化して Aurora に保存し、監査ログを記録します。",
+          zh: "下面是 Microsoft Graph 的时序图，分成 7 个场景。\n第一个是首次授权。Admin 在「Graph 接続管理」画面点「接続」。Backend 返回授权用的 URL，浏览器跳到 Entra ID 的登录页面。Admin 用服务账号登录并通过 MFA。\nEntra ID 带着授权码把浏览器送回 Frontend 的回调 URL，浏览器里的 React 把授权码发给 Backend。\nBackend 从 Secrets Manager 取应用证书，用授权码和证书向 Entra ID 申请令牌。拿到的是 ID 令牌、访问令牌和刷新令牌。\nBackend 确认 ID 令牌里的账号名是服务账号，并且 4 个权限齐全；不一致就不保存。确认无误后，用 KMS 的数据密钥加密令牌，保存到 Aurora，并记录审计日志。"
+        },
+        {
+          t: ["Graph ②：取令牌（每次调用 Graph 都走）", "Graph ②：トークン取得（すべての Graph 呼び出しで共通）"], min: 0.75,
+          cue: ["绿色的一段。", "緑の区画。"],
+          ja: "2 つ目は、Graph を呼ぶたびに共通で行うトークンの取得です。メモリ上のアクセストークンが有効で、残り 5 分以上あれば、そのまま使います。そうでなければ、DB ロックを取得して暗号化されたトークンを取り出し、KMS で復号して、リフレッシュトークンで更新します。新しいトークンは暗号化して保存し、ロックを解放します。\nDB ロックを使うのは、デプロイ中に新旧のタスクが同時に動いても、二重に更新しないようにするためです。Graph から 401 が返った場合は強制的に更新して 1 回だけ再試行し、429 の場合は Retry-After の秒数だけ待って再試行します。",
+          zh: "第二个是每次调用 Graph 都要做的取令牌。内存里的访问令牌有效、剩余 5 分钟以上时直接使用。否则先取数据库锁，取出加密的令牌，用 KMS 解密，再用刷新令牌更新。新令牌加密保存，然后释放锁。\n使用数据库锁，是为了在部署期间新旧任务同时运行时不会重复更新。Graph 返回 401 时强制更新并只重试 1 次；返回 429 时按 Retry-After 的秒数等待后重试。"
+        },
+        {
+          t: ["Graph ③：邮件增量同步（定时任务）", "Graph ③：メール差分同期（定期ジョブ）"], min: 1,
+          cue: ["蓝色的第二段。", "2 つ目の青い区画。"],
+          ja: "3 つ目は、メールの差分同期です。定期ジョブが DB ロックを取得し、前回の deltaLink を取り出します。その deltaLink を使って、共有メールボックスの受信トレイの差分を Graph に要求します。結果はページ単位で返るため、nextLink がなくなるまで繰り返し、最後に新しい deltaLink を受け取ります。削除されたメールと下書きは除外します。\n受信メールは internetMessageId で重複を除いて保存し、保存が完了してから deltaLink を更新します。この順番にしているため、途中で失敗しても取りこぼしは起きません。deltaLink が失効した場合は、直近 7 日分を取り直し、重複は除外します。\n案件への紐付けと AI による分類は、取込みとは別のジョブで行います。",
+          zh: "第三个是邮件的增量同步。定时任务取数据库锁，取出上次的 deltaLink，用它向 Graph 请求共享邮箱收件箱的增量。结果按页返回，所以一直读到没有 nextLink 为止，最后拿到新的 deltaLink。已删除的邮件和草稿会排除。\n收到的邮件按 internetMessageId 去重后保存，保存完成后才更新 deltaLink。因为是这个顺序，中途失败也不会漏读。deltaLink 失效时，重新读取最近 7 天的邮件，重复的会排除。\n关联到案件和 AI 分类由另一个任务完成，和读取分开。"
+        },
+        {
+          t: ["Graph ④：发送邮件（Outbox）", "Graph ④：メール送信（Outbox）"], min: 1,
+          cue: ["橙色的一段。", "オレンジの区画。"],
+          ja: "4 つ目は、メールの送信です。Buyer への連絡と SAM への承認依頼が対象です。\nBackend は、業務データの更新と同じトランザクションで、送信するメールを Outbox に登録します。送信ジョブが、メールボックスごとに 1 件ずつ順番に処理します。状態を「送信中」に変えてから Graph の sendMail を呼び、共有メールボックスから送信します。Graph が 202 を返したら、状態を「送信済み」にして、送信日時を保存します。\nsendMail の応答には会話 ID が含まれません。そのため、送信済みアイテムを冪等キーで検索して会話 ID を取得し、保存します。これは、返信を案件に紐付けるためです。\n送信中のまま 5 分を超えた場合は、送信済みフォルダーを冪等キーで検索します。見つかれば送信済みにします。見つからない場合は自動では再送せず、Admin が確認してから戻します。",
+          zh: "第四个是发送邮件，对象是给 Buyer 的联络和给 SAM 的审批请求。\nBackend 在更新业务数据的同一个事务里，把要发的邮件登记到 Outbox。发送任务按邮箱逐件依次处理：先把状态改为“发送中”，再调用 Graph 的 sendMail，从共享邮箱发出。Graph 返回 202 后，把状态改为“已发送”，保存发送时间。\nsendMail 的响应里没有会话 ID，所以按幂等键查已发送邮件，取得会话 ID 并保存，用来把回信关联到案件。\n停在“发送中”超过 5 分钟时，按幂等键搜索已发送文件夹：找到就标为已发送；找不到也不自动重发，由 Admin 确认后再恢复。",
+          tip: ["按幂等键取会话 ID 这一步，图上标着“要検証”，还没有实测。图上写的附件阈值“4 MB 超”也还没和微软文档核对。被问到时说“検証のうえ、ご報告します”。", "冪等キーで会話 ID を取得する処理は図に「要検証」とあり、まだ実機で確認していません。図の添付サイズ「4 MB 超」も Microsoft の資料と未照合です。聞かれたら「検証のうえ、ご報告します」と答えます。"]
+        },
+        {
+          t: ["Graph ⑤：SharePoint 读写（AS 专用站点）", "Graph ⑤：SharePoint 読み書き（AS 専用サイト）"], min: 0.5,
+          cue: ["青绿色的一段。", "青緑の区画。"],
+          ja: "5 つ目は SharePoint の読み書きです。対象は AS 専用サイトだけです。最初に、パスからサイトとドライブの ID を取得し、以後はキャッシュした ID を使います。ファイルの取得は Graph 経由で行い、見積書の PDF やメールを読み込みます。書き込みは、小さいファイルは 1 回の PUT、大きいファイルはアップロードセッションで分割して送ります。データベースには、ファイル ID とリンクだけを記録し、ファイル本体は入れません。",
+          zh: "第五个是 SharePoint 的读写，对象只有 AS 专用站点。最开始按路径取得站点和驱动器的 ID，之后使用缓存的 ID。文件通过 Graph 取得，读取报价单 PDF 和邮件。写入时，小文件用一次 PUT，大文件用上传会话分块发送。数据库里只记录文件 ID 和链接，不存文件本体。"
+        },
+        {
+          t: ["Graph ⑥：密码 60 天变更、令牌失效和重新授权", "Graph ⑥：パスワード 60 日変更・トークン失効と再認可"], min: 1,
+          cue: ["红色的一段。", "赤の区画。"],
+          ja: "6 つ目は、サービスアカウントのパスワード変更への対応です。パスワードは 60 日ごとに変更され、そのときリフレッシュトークンが失効します。\nプラットフォームは、前回の認可日から次回の変更予定日を計算し、7 日前に通知用のログを出力します。それを受けて CloudWatch が Admin に通知します。パスワードが変更されると、トークンの更新がエラーになります。Backend は状態を「要再認可」に変え、Graph のジョブを一時停止します。送信待ちのメールは Outbox に残したままです。同時にエラーログを出力し、CloudWatch のアラームで Admin に通知します。この通知には Graph のメールは使いません。\nAdmin が「Graph 接続管理」画面から再度サインインすると、ジョブが再開します。受信は前回の deltaLink の続きから取得し、送信待ちのメールも送信するため、取りこぼしはありません。",
+          zh: "第六个是服务账号密码变更时的对应。密码每 60 天变更一次，变更时刷新令牌会失效。\n平台根据上次授权日期计算下次变更的预定日期，提前 7 天输出提醒用的日志，CloudWatch 据此通知 Admin。密码变更后，令牌更新会报错。Backend 把状态改为“需要重新授权”，暂停 Graph 的任务；待发送的邮件留在 Outbox 里。同时输出错误日志，通过 CloudWatch 告警通知 Admin。这个通知不使用 Graph 的邮件。\nAdmin 在「Graph 接続管理」画面重新登录后，任务恢复。收信从上次的 deltaLink 继续读取，待发送的邮件也会发出，所以不会遗漏。",
+          tip: ["这是 12/14 评审时商定的做法。不要提“条件访问例外”。", "12/14 のレビューで合意した方式です。「条件付きアクセスの例外」には触れません。"]
+        },
+        {
+          t: ["Graph ⑦：连接测试", "Graph ⑦：接続テスト"], min: 0.4,
+          cue: ["最下面灰色的一段。", "一番下のグレーの区画。"],
+          ja: "最後は接続テストです。Admin が「接続テスト」をクリックすると、Backend が共有メールボックスの読み取りと、専用サイトの読み書きをそれぞれ確認し、結果、許可済みのスコープ、最終更新日時を画面に表示します。",
+          zh: "最后是连接测试。Admin 点「接続テスト」后，Backend 分别检查共享邮箱的读取和专用站点的读写，把结果、已授权的权限和最后更新时间显示在画面上。"
+        },
+        {
+          t: ["「API 一覧」标签页", "「API 一覧」タブ"], min: 1,
+          cue: ["「API 一覧」标签页。从上往下滚：RPA 用 → 業務画面用 → マスタ → システム管理 → Graph 連携管理 → 共通ルール。", "「API 一覧」タブ。上からスクロール：RPA 用 → 業務画面用 → マスタ → システム管理 → Graph 連携管理 → 共通ルール。"],
+          ja: "API 一覧のタブです。API は呼び出し元と用途で 5 つに分けています。RPA 用が 11 本、業務画面用が 41 本、マスタが 41 本、システム管理が 25 本、Graph 連携管理が 18 本で、合計 136 本です。各行に API ID、メソッド、パス、利用できるロール、概要を記載しています。\nRPA 用 API の先頭には、3 種類の処理と、対象となる案件ステータスの対応表があります。\n一番下は共通ルールです。REST と JSON、HTTPS、URL でのバージョン管理、JWT と Verified Permissions による認証・認可、エラーの形式、Idempotency-Key、CORS、監査ログを定めています。\nAPI ID をクリックすると、詳細設計の該当箇所に移動します。",
+          zh: "这是 API 一览的标签页。API 按调用方和用途分成 5 类：RPA 用 11 条、业务画面用 41 条、主数据 41 条、系统管理 25 条、Graph 对接管理 18 条，共 136 条。每行写有 API ID、方法、路径、可使用的角色和概要。\nRPA 用 API 的开头有一张对照表，列出 3 类处理和对应的案件状态。\n最下面是共通规则：REST 和 JSON、HTTPS、URL 里的版本管理、用 JWT 和 Verified Permissions 做认证和授权、错误格式、Idempotency-Key、CORS、审计日志。\n点 API ID 会跳到详细设计里对应的位置。"
+        },
+        {
+          t: ["「API 詳細設計」标签页", "「API 詳細設計」タブ"], min: 1,
+          cue: ["「API 詳細設計」标签页。左侧是 API 列表（可筛选），右侧是正文。", "「API 詳細設計」タブ。左が API の一覧（絞り込み可）、右が本文。"],
+          ja: "API 詳細設計のタブです。内容は 3 つです。\n1 つ目は共通仕様で、認証、認可、共通ヘッダー、エラー、CORS などです。\n2 つ目は案件の状態モデルで、案件受領から SAM 承認済みまでのステータスと、その遷移を定義しています。\n3 つ目は各 API の定義で、前提条件、処理内容、入力と出力の項目、エラー、副作用を記載しています。左の一覧で、API ID、パス、名前から絞り込めます。\n同じ元データから OpenAPI 3 の定義も出力しており、API Gateway に登録できます。現時点では案で、Cognito のオーソライザーの設定値、流量制限の値、監査ログの保存期間は確認中です。",
+          zh: "这是 API 详细设计的标签页，内容有 3 部分。\n第一是共通规格：认证、授权、共通请求头、错误、CORS 等。\n第二是案件的状态模型，定义了从“案件受领”到“SAM 审批完成”的各个状态和它们之间的迁移。\n第三是每个 API 的定义：前提条件、处理内容、输入输出项目、错误、副作用。左侧列表可以按 API ID、路径、名称筛选。\n同一份源数据还输出了 OpenAPI 3 定义，可以登记到 API Gateway。目前是草案，Cognito 授权方的设置值、限流值、审计日志的保存期还在确认。",
+          tip: ["报价单进入平台的两条路线还没定，状态模型里写的是“邮件自动导入”那条（已加注）。被问到时照实说“2 つの案があり、まだ決めていません”。", "見積書の受付経路は 2 案あり未定です。状態モデルは「メール自動取込み」の案で記載しています（注記済み）。聞かれたら「2 つの案があり、まだ決めていません」と答えます。"]
+        }
+      ]
+    }
+  ]
+};
+
+// Questions we ask Nissan / NEXUS. Items 1-15 keep the numbers of 1223_问题清单.md (section 二); E1-E10 come from the ERB appendix.
+DATA.ask = {
+  intro: [
+    "向日产和 NEXUS 确认的事项。编号 1～15 和原来的 md 问题清单第二节相同；E1～E10 是 ERB 附录「Information requested from Nissan」里已列出、但 md 里没有单独写的事项。日文是提问时直接说的话。",
+    "日産様・NEXUS に確認する事項です。番号 1～15 は元の md（問題リスト 第 2 節）と同じです。E1～E10 は ERB 付録「Information requested from Nissan」に記載済みで、md には個別に書いていなかった事項です。日本語は質問するときにそのまま話す文です。"
+  ],
+  groups: [
+    {
+      t: ["一、RPA 和网络", "1. RPA とネットワーク"],
+      items: [
+        { n: "1", t: ["VDI 上能否使用 UiPath（有人运行）", "VDI 上での UiPath 利用（有人実行）"], to: ["日产 IS / 业务部门", "日産 IS／業務部門"],
+          zh: "VDI 上能否安装 UiPath（本地版，不用 Orchestrator），由业务人员登录后启动，以有人运行的方式使用？",
+          ja: "日産 VDI に UiPath（ローカル版、Orchestrator なし）を導入し、担当者がログインして起動する有人実行で利用してよいでしょうか。" },
+        { n: "2", t: ["防火墙：VDI → Back ALB、VDI → Cognito", "FW：VDI → Back ALB、VDI → Cognito"], to: ["日产 IS / NEXUS", "日産 IS／NEXUS"],
+          zh: "防火墙是否允许 VDI → Back ALB（后端子域名，HTTPS 443）？VDI 上的 RPA 访问 NEXUS 共通认证（Cognito）时，是否和浏览器登录适用同一条规则（DC FW → Direct Connect）？",
+          ja: "VDI から Back ALB（Back 用サブドメイン、HTTPS 443）への通信は許可されますか。また、VDI 上の RPA から NEXUS 共通認証（Cognito）への接続にも、ブラウザのサインインと同じルール（DC FW → Direct Connect）が適用されますか。",
+          note: ["同一台 VDI 的浏览器登录时本来就要访问同一个目的地，所以大概率不用另开。", "同じ VDI のブラウザもサインイン時に同じ宛先へ接続するため、新たな開放は不要な可能性が高いです。"] },
+        { n: "3", t: ["RPA 用的 M2M 客户端", "RPA 用 M2M クライアント"], to: ["NEXUS", "NEXUS"],
+          zh: "NEXUS 能否发放 RPA 用的机器对机器 Cognito 客户端（client credentials，scope 为 rpa）？密钥的轮换方式也请告知。",
+          ja: "RPA 用に、NEXUS 共通認証の Cognito で M2M 用のアプリクライアント（client credentials、スコープ rpa）を発行していただけますか。シークレットのローテーション方法も教えてください。",
+          note: ["这是我方提案，A2-1 资料里没有写。如果不能发放，备选方案是机器人借用业务人员已登录的浏览器会话（见想定問答 Q21-2）。", "こちらの提案で、A2-1 資料には記載がありません。発行できない場合の代替案は、担当者がサインイン済みのブラウザをロボットが利用する方式です（想定問答 Q21-2）。"] }
+      ]
+    },
+    {
+      t: ["二、NEXUS 标准相关", "2. NEXUS の標準に関する事項"],
+      items: [
+        { n: "4", t: ["NEXUS 文档和 Microsoft 365 出站路线", "NEXUS 資料と Microsoft 365 への出口経路"], to: ["NEXUS", "NEXUS"],
+          zh: "NEXUS 文档（认证、子域名、Microsoft 365 出站路线）以什么方式、什么时候可以提供？其中，Backend 到 graph.microsoft.com 和 login.microsoftonline.com 的出站通信（HTTPS 443）走 NAT 还是日产的代理？",
+          ja: "NEXUS の資料（認証、サブドメイン、Microsoft 365 への出口経路）は、どのような形で、いつ頃ご提供いただけますか。特に、Backend から graph.microsoft.com と login.microsoftonline.com への通信（HTTPS 443）は、NAT と日産様のプロキシのどちらを経由しますか。" },
+        { n: "14", t: ["Aurora 的备份设置", "Aurora のバックアップ設定"], to: ["NEXUS", "NEXUS"],
+          zh: "我们的方针是“每天增量、每周全量、保留 1 个月”。A2-1 模板里 Aurora 自动备份的保留期默认是多少天？能否设成 1 个月？每周的快照能否用 AWS Backup 等取得？由 NEXUS 设置还是应用侧设置？",
+          ja: "Aurora のバックアップは「毎日 増分、週 1 回 フル、1 か月保持」としたいです。A2-1 テンプレートの Aurora の自動バックアップ保持期間は既定で何日でしょうか。1 か月に設定できますか。また、週次のスナップショットは AWS Backup などで取得できますか。設定は NEXUS 側とアプリ側のどちらで行いますか。",
+          note: ["对应关系：每天增量 = Aurora 自动备份（连续增量，可恢复到保留期内任意时间点，保留期最长 35 天）；每周全量 = 每周取一次集群快照。", "対応関係：毎日の増分 = Aurora の自動バックアップ（連続的な増分。保持期間内の任意の時点に復元可能、保持期間は最長 35 日）。週次のフル = 週 1 回のクラスタースナップショット。"] },
+        { n: "15", t: ["能否用平台自带的权限管理代替 Verified Permissions", "Verified Permissions をアプリ内の認可で代替できるか"], to: ["NEXUS", "NEXUS"],
+          zh: "A2-1 资料写的是应用侧必须用 Amazon Verified Permissions 做授权。平台本身已有角色和菜单权限的管理，API 的授权也可以在 Backend 里判断。这种情况下 Verified Permissions 仍然必须吗？只用应用内的授权可以代替吗？",
+          ja: "本プラットフォームには、ロールとメニュー権限を管理する機能があります。API の認可もアプリ内で判定できます。この場合でも Verified Permissions の利用は必須でしょうか。アプリ内の認可だけで代替してよいか、ご確認をお願いします。",
+          note: ["得到答复之前，设计和 ERB 保留 Verified Permissions（只放 3 条粗规则：Admin、Business User、RPA 各能调哪类 API）。", "回答をいただくまでは、設計と ERB で Verified Permissions を残します（Admin・Business User・RPA がそれぞれどの種類の API を呼べるか、の 3 つの大まかなルールだけ）。"] },
+        { n: "E1", t: ["CORS 在哪里设置", "CORS の設定場所"], to: ["NEXUS", "NEXUS"],
+          zh: "画面（前端子域名）调用 API（后端子域名）是跨域。A2-1 模板里，CORS 是在 API Gateway 设置，还是在 Backend 设置？",
+          ja: "画面（Front 用サブドメイン）から API（Back 用サブドメイン）への呼び出しはクロスオリジンになります。A2-1 テンプレートでは、CORS は API Gateway と Backend のどちらで設定しますか。" },
+        { n: "E2", t: ["Verified Permissions 策略由谁管理", "Verified Permissions のポリシーの管理者"], to: ["日产 IS / NEXUS", "日産 IS／NEXUS"],
+          zh: "如果使用 Verified Permissions，策略库（每个环境一个）由谁创建和管理？是 NEXUS、日产 IS，还是应用侧？",
+          ja: "Verified Permissions を利用する場合、ポリシーストア（環境ごとに 1 つ）の作成と管理は、NEXUS、日産 IS、アプリ側のどちらの担当になりますか。" }
+      ]
+    },
+    {
+      t: ["三、第二期以后追加共享邮箱和站点", "3. 第 2 期以降の共有メールボックス・サイトの追加"],
+      bg: [
+        "这次是第一期，只用 1 个共享邮箱和 1 个 AS 专用站点。第二期以后，对象的共享邮箱和 SharePoint 站点预计会增加。技术上只要给服务账号追加对应邮箱和站点的权限就可以，Entra ID 的授权（4 个权限）不变，也不用重新登录。所以想确认的是追加时的申请流程。",
+        "今回は第 1 期で、共有メールボックス 1 つと AS 専用サイト 1 つを使います。第 2 期以降は、対象の共有メールボックスと SharePoint サイトが増える見込みです。技術的には、サービスアカウントに対象のメールボックスとサイトの権限を追加するだけで、Entra ID の許可（4 つの権限）は変わりません。追加の進め方についてご確認させてください。"
+      ],
+      items: [
+        { n: "6", t: ["能否按进度逐个追加", "進み具合に合わせて順次追加できるか"], to: ["日产 IS", "日産 IS"],
+          zh: "第二期以后，共享邮箱和站点能否按项目进度逐个追加？每次追加要重新过 ERB 或安全评审，还是只走申请？",
+          ja: "第 2 期以降、共有メールボックスとサイトをプロジェクトの進み具合に合わせて順次追加してもよいでしょうか。追加のたびに ERB やセキュリティ審査が必要でしょうか。それとも申請だけで追加できますでしょうか。" },
+        { n: "7", t: ["申请窗口和流程", "申請先と手続き"], to: ["日产 IS", "日産 IS"],
+          zh: "共享邮箱的创建和授权、SharePoint 站点的创建和成员追加、Entra ID 的应用登记和服务账号，分别向哪个部门、按什么手续申请？各需要多少天？",
+          ja: "共有メールボックスの作成・権限付与、SharePoint サイトの作成・メンバー追加、Entra ID のアプリ登録とサービスアカウントは、それぞれどちらの部署に、どの手続きで申請すればよいでしょうか。所要日数の目安も教えてください。" },
+        { n: "8", t: ["申请时要提供的信息", "申請時に提出する情報"], to: ["日产 IS", "日産 IS"],
+          zh: "申请时我方要提供哪些信息（服务账号名、邮箱地址、站点 URL、权限种类、用途、使用期间等）？有没有固定的申请表？",
+          ja: "申請の際に当方から提出する情報（サービスアカウント名、メールボックスのアドレス、サイトの URL、権限の種類、用途、利用期間など）と、申請書の様式があれば教えてください。" },
+        { n: "9", t: ["服务账号是否共用 1 个", "サービスアカウントは 1 つでよいか"], to: ["日产 IS", "日産 IS"],
+          zh: "所有邮箱和站点共用 1 个服务账号可以吗？还是要求按业务或按期分开？",
+          ja: "すべてのメールボックスとサイトを 1 つのサービスアカウントで扱ってよいでしょうか。業務ごと・フェーズごとに分ける必要がありますか。" },
+        { n: "10", t: ["访问范围的限制方式", "アクセス範囲の制限方法"], to: ["日产 IS / 安全", "日産 IS／セキュリティ"],
+          zh: "我们靠“服务账号只加入指定的站点和邮箱”来限制访问范围。对象增多以后，这种做法是否仍然可以？",
+          ja: "アクセス範囲は「サービスアカウントを対象のサイトとメールボックスだけに追加する」ことで制限しています。対象が増えても、この方式で問題ないでしょうか。" },
+        { n: "11", t: ["数据分类", "データ区分"], to: ["日产 IS / 业务部门", "日産 IS／業務部門"],
+          zh: "第二期的邮箱和站点里，会不会有分类更高的数据（Restricted B+ 等）？有的话，追加的条件是否不同？",
+          ja: "第 2 期で対象になるメールボックスとサイトに、より高い区分（Restricted B+ など）のデータが含まれる可能性はありますか。その場合、追加の条件は変わりますか。" },
+        { n: "12", t: ["责任分工", "責任分担"], to: ["日产 IS", "日産 IS"],
+          zh: "权限的追加、停用后的删除、定期盘点，分别由谁负责？",
+          ja: "権限の追加、利用終了時の削除、定期的な棚卸しは、それぞれどちらの担当になりますか。" },
+        { n: "13", t: ["测试环境用的邮箱和站点", "テスト用のメールボックスとサイト"], to: ["日产 IS", "日産 IS"],
+          zh: "dev、qa 环境用的测试共享邮箱和测试站点，能否另外提供？",
+          ja: "dev・qa 環境用に、テスト用の共有メールボックスとサイトをご用意いただけますか。" }
+      ]
+    },
+    {
+      t: ["四、ERB 附录里已列出的事项", "4. ERB 付録に記載済みの事項"],
+      items: [
+        { n: "E3", t: ["AppID 和 TOFFEE2 的登记内容", "AppID と TOFFEE2 の登録内容"], to: ["日产（应用负责人）", "日産様（アプリケーションオーナー）"],
+          zh: "AppID 和 TOFFEE2 档案里的各项（数据分类、是否面向互联网、有无个人信息、有无金融交易、CSMS、JSOX）请日产确定后告知。",
+          ja: "AppID と、TOFFEE2 プロファイルの各項目（データ区分、インターネット公開の有無、個人情報の有無、金融取引の有無、CSMS、JSOX）を、日産様にてご判定のうえ教えてください。" },
+        { n: "E4", t: ["模板选择和 Genpact 用户的登记", "テンプレートの選択と Genpact 利用者の登録"], to: ["日产 IS / NEXUS", "日産 IS／NEXUS"],
+          zh: "模板选 A2-1（而不是 A2-3）是否可以？Genpact 用户作为 B2E 用户登记到 GD IDP 的前提是否成立？",
+          ja: "テンプレートは A2-1（A2-3 ではなく）でよいでしょうか。Genpact の利用者を B2E ユーザーとして GD IDP に登録する前提で問題ないでしょうか。",
+          note: ["12/21 氏家先生对共通认证说过“大丈夫です”，前提是 Genpact 用户以 NM Corp 的 partner ID 登记。", "12/21 に氏家様から共通認証について「大丈夫です」とのコメントあり。Genpact 利用者は NM Corp の partner ID として登録する前提です。"] },
+        { n: "E5", t: ["GD IDP 的 MFA 是否满足二要素规则", "GD IDP の MFA は 2 要素認証のルールを満たすか"], to: ["日产 IS / NEXUS", "日産 IS／NEXUS"],
+          zh: "用户登录时的 MFA 由 GD IDP 执行。这是否满足日产的二要素认证规则？",
+          ja: "利用者のサインイン時の MFA は GD IDP で実施されます。これは日産様の 2 要素認証のルールを満たしますか。" },
+        { n: "E6", t: ["Fargate 容器的终端防护和漏洞扫描", "Fargate コンテナのエンドポイント保護・脆弱性スキャン"], to: ["日产 IS0 / NEXUS", "日産 IS0／NEXUS"],
+          zh: "NEXUS 提供的终端防护和漏洞扫描，是否覆盖 ECS Fargate 的容器（含容器镜像）？",
+          ja: "NEXUS が提供するエンドポイント保護と脆弱性スキャンは、ECS Fargate のコンテナ（コンテナイメージを含む）も対象になりますか。" },
+        { n: "E7", t: ["Bedrock 等的 DTS 状态和可用区域", "Bedrock などの DTS の状況と利用可能リージョン"], to: ["日产 IS", "日産 IS"],
+          zh: "Amazon Bedrock、Amazon Textract、UiPath、.NET 10 的 DTS 状态如何？Bedrock 的模型允许使用哪个 AWS 区域？",
+          ja: "Amazon Bedrock、Amazon Textract、UiPath、.NET 10 の DTS の状況を教えてください。また、Bedrock のモデルはどの AWS リージョンで利用してよいでしょうか。" },
+        { n: "E8", t: ["非功能要求", "非機能要件"], to: ["日产业务部门 / IS", "日産 業務部門／IS"],
+          zh: "运行时间、RTO、RPO、可用性目标、用户数请告知。我方的提案是：RTO 4 小时以内、RPO 最长 5 分钟、可用性 99.9%、画面响应 90% 的请求在 3 秒以内。",
+          ja: "稼働時間、RTO、RPO、可用性の目標、利用者数を教えてください。こちらの提案は、RTO 4 時間以内、RPO 最大 5 分、可用性 99.9 %、画面の応答は 90 % のリクエストで 3 秒以内です。" },
+        { n: "E9", t: ["SCORE 和 VRA", "SCORE と VRA"], to: ["日产 PM / GRC", "日産 PM／GRC"],
+          zh: "SCORE 的申请时间和负责人是谁？VRA 的联系窗口（GRC）是哪里？",
+          ja: "SCORE の申請時期と担当者、VRA の窓口（GRC）を教えてください。" },
+        { n: "E10", t: ["GTOP 的测试环境", "GTOP のテスト環境"], to: ["日产", "日産様"],
+          zh: "RPA 的开发和回归测试需要 GTOP 的测试环境，能否提供？",
+          ja: "RPA の開発と回帰テストのために、GTOP のテスト環境をご用意いただけますか。" }
+      ]
+    },
+    {
+      t: ["五、日程", "5. 日程"],
+      items: [
+        { n: "5", t: ["ERB 的时间段", "ERB の時間枠"], to: ["日产", "日産様"],
+          zh: "12/23 14:00–14:30 的 ERB 时段是暂定的，能否正式确定？",
+          ja: "12/23 14:00–14:30 の ERB の枠は仮押さえの状態です。確定でよろしいでしょうか。" }
+      ]
+    }
+  ]
+};
+
+// Questions we expect to be asked. Q1-Q28 keep the numbers of 1223_问题清单.md (section 一); Q29-Q34 were added on 12/22 night.
+DATA.qa = {
+  intro: [
+    "日产可能问我们的问题和回答。Q1～Q28 的编号和原来的 md 问题清单第一节相同；Q29～Q34 是 12/22 晚上新增的。回答的日文可以直接说。",
+    "日産様から聞かれる可能性のある質問と回答です。Q1～Q28 の番号は元の md（問題リスト 第 1 節）と同じです。Q29～Q34 は 12/22 夜に追加しました。日本語の回答はそのまま話せます。"
+  ],
+  groups: [
+    {
+      t: ["A. 12/21 日产已经问过的问题", "A. 12/21 に日産様からいただいた質問"],
+      items: [
+        { n: "Q1", who: "氏家様",
+          q: ["RPA Runner 和 ALB Back 之间那条线在做什么？方向是哪边？", "RPA Runner と ALB（Back）の間の線は何をしていますか。向きはどちらですか。"],
+          zh: ["方向只有 VDI → AWS。AWS 不会主动连 VDI，响应在同一条 HTTPS 连接里返回。", "内容：机器人通过 Back ALB 调用 Backend 的 API，自己领取处理对象、交结果。RPA 用的 API 共 11 条（RPA-01～11），分 3 类：① GTOP 数据获取 ② RFQ 发行 ③ RFQ 审批。", "运行方式是有人运行：业务人员登录 VDI 后启动机器人。"],
+          ja: "RPA と ALB のやり取りは、VDI 上のロボットが Back ALB 経由で Backend の API を呼ぶことです。次の仕事を取りに行き、GTOP で作業した結果を返します。通信は VDI から AWS への片方向だけで、AWS から VDI へは接続しません。担当者が VDI 上でロボットを起動する有人実行です。",
+          show: ["「アーキテクチャ図」的两条线、「RPA → API」标签页、「API 一覧」的 RPA 部分。", "「アーキテクチャ図」の 2 本の線、「RPA → API」タブ、「API 一覧」の RPA 部分。"] },
+        { n: "Q2", who: "氏家様",
+          q: ["为什么 RPA 不走左边的 Web UI，而直接进 ALB？为什么不是 API Gateway？", "なぜ RPA は左側の Web UI を通らず、直接 ALB に入るのですか。なぜ API Gateway ではないのですか。"],
+          zh: ["不走 Web UI：机器人过不了 GD IDP 的 MFA；用机器人操作我们自己的画面，画面一改就会坏。走 API 能得到结构化数据，有数据库锁防止重复领取，也能限定权限范围。", "进 ALB：A2-1 里，从日产网络进入私有 API Gateway 的唯一入口就是 Back ALB。ALB 后面就是 API Gateway，所以 RPA 其实也经过了 API Gateway。和浏览器里 React 调 API 的路线完全一样。"],
+          ja: "ロボットは GD IDP の MFA を通過できず、画面操作は画面変更に弱いため、API を使います。A2-1 では、日産ネットワークから Private API Gateway に入る唯一の入口が Back ALB です。ALB の後ろで API Gateway がトークンを検証しますので、RPA も API Gateway を通っています。ブラウザの React と同じ経路です。" },
+        { n: "Q3", who: "氏家様",
+          q: ["进 ALB Back 的不是只有前端吗？", "ALB（Back）に入るのは Frontend だけではないのですか。"],
+          zh: ["进 Back ALB 的有两个：浏览器里的 React 和 RPA，都从日产网络（VDI）进来。", "Frontend 的 ECS 自己不调用 Backend，只负责交接令牌（`GET /token`）。"],
+          ja: "Back ALB に入るのは、ブラウザ上の React と RPA の 2 つです。どちらも日産ネットワーク（VDI）からの接続です。Frontend の ECS 自身は Backend を呼びません。トークンの受け渡し（`GET /token`）だけを行います。" },
+        { n: "Q4", who: "氏家様",
+          q: ["RPA 怎么认证？", "RPA はどのように認証しますか。"],
+          zh: ["用 OAuth 2.0 客户端凭据（client credentials）。Cognito 的机器对机器客户端请 NEXUS 发放。", "密钥存在 VDI 的 Windows 凭据管理器里，访问令牌用 Bearer 方式发送。", "scope 是 rpa，只能调用 `/rpa/*`。"],
+          ja: "OAuth 2.0 のクライアントクレデンシャルを使います。Cognito の M2M 用アプリクライアントで、NEXUS に発行をお願いしたいと考えています。シークレットは VDI の Windows 資格情報マネージャーに保管し、アクセストークンは Bearer で送信します。スコープは rpa で、RPA 用の API だけを呼べます。" },
+        { n: "Q5", who: "金様",
+          q: ["平台对外提供什么 API？", "プラットフォームはどのような API を提供しますか。"],
+          zh: ["见「API 一覧」标签页，共 136 条，带 API ID：RPA 11、业务画面 41、主数据 41、系统管理 25、Graph 对接管理 18。另有共通规则。", "RPA 分 3 类处理，都按案件状态从数据库取件，行锁防止重复领取。", "文件都放在 SharePoint，画面只取文件列表和链接；所以不设经 Backend 的文件上传下载 API（上传只剩主数据和用户的 Excel 导入，最大 10 MB）。", "详细设计（草案）和 OpenAPI 3 定义也已完成。"],
+          ja: "「API 一覧」タブに記載しています。全部で 136 本で、RPA 用 11、業務画面用 41、マスタ 41、システム管理 25、Graph 連携管理 18 です。ファイルはすべて SharePoint に置くため、Backend 経由のファイルアップロード・ダウンロード API は設けていません。詳細設計の案と OpenAPI 3 の定義も作成済みです。",
+          show: ["「API 一覧」「API 詳細設計」标签页。", "「API 一覧」「API 詳細設計」タブ。"] },
+        { n: "Q6", who: "氏家様",
+          q: ["用户认证是什么流程？GD IDP 在哪一步？", "利用者の認証はどのような流れですか。GD IDP はどの段階ですか。"],
+          zh: ["每个用户先登录自己的日产 VDI，在 VDI 的浏览器里打开前端子域名。", "走 NEXUS 共通认证：浏览器 → Front ALB → Cognito → IAM Identity Center → GD IDP 的登录网页（输入日产 ID 和密码，通过 MFA）→ 用 SAML 2.0 交回 Cognito → 回到画面。", "所有连接都从 VDI 的浏览器发出。平台没有登录代码，也不接触密码。", "IAM Identity Center 和 Cognito 之间的细节以 NEXUS 文档为准（确认中）。"],
+          ja: "利用者は自分の日産 VDI にログインし、ブラウザで Front 用サブドメインを開きます。Front ALB が Cognito にサインイン済みかを確認し、未サインインの場合、ブラウザは Cognito、IAM Identity Center を経て GD IDP の画面に移動します。GD IDP で ID・パスワードと MFA を入力すると、結果が SAML 2.0 で Cognito に戻り、画面が表示されます。プラットフォームにはサインイン処理がなく、パスワードも扱いません。",
+          show: ["「サインイン」标签页。", "「サインイン」タブ。"] },
+        { n: "Q7", who: "金様",
+          q: ["设计完成了吗？", "設計は完了していますか。"],
+          zh: ["如实回答：RPA 的说明、API 一览和 API 详细设计（含 OpenAPI 定义，草案）已经补上；NEXUS 文档的确认还在进行，下次汇报。"],
+          ja: "RPA の説明、API 一覧、API 詳細設計（OpenAPI 定義を含む・案）を作成しました。NEXUS 資料に基づく確認は継続中で、次回ご報告します。" },
+        { n: "Q8", who: "氏家様・伊藤様",
+          q: ["箭头方向", "矢印の向き"],
+          zh: ["已全部改成“发起方 → 对象”的单向线，不画响应。SAML 是信任关系，用虚线表示。"],
+          ja: "矢印はすべて「接続を開始する側から相手へ」の片方向に統一しました。応答は描いていません。点線は SAML の信頼関係で、サーバ同士の直接通信ではありません。" }
+      ]
+    },
+    {
+      t: ["B. 预计可能被问到的问题", "B. 聞かれる可能性のある質問"],
+      items: [
+        { n: "Q9",
+          q: ["RPA 经过前端吗？去 Cognito 的那条线是什么？", "RPA は Frontend を通りますか。Cognito への線は何ですか。"],
+          zh: ["不经过前端。Cognito 那条线只是取“通行证（令牌）”；Cognito 属于 NEXUS 共通认证，不是我们的 Frontend。"],
+          ja: "RPA は Frontend を経由しません。Back ALB から直接 Backend の API を呼びます。Cognito への線は「通行証（トークン）」を取るためだけで、Cognito は NEXUS 共通認証であり、Frontend ではありません。" },
+        { n: "Q10",
+          q: ["Back ALB → VPC Endpoint → API Gateway → NLB 为什么这么多层？VPC Endpoint 和 NLB 是我们加的吗？", "Back ALB → VPC Endpoint → API Gateway → NLB と、なぜこれほど層が多いのですか。VPC Endpoint と NLB はこちらで追加したものですか。"],
+          zh: ["不是我们加的，是 A2-1 模板的标准结构。NEXUS 资料第 6 步写“VPC Endpoint 経由の Private API Gateway”，第 8 步写“API Gateway →（NLB 経由）→ Backend ECS Fargate”。", "每层只做一件事：ALB 是日产网络的入口（子域名、证书）；VPC Endpoint 是进入私有 API Gateway 的唯一通道；API Gateway 检查令牌；NLB 经 VPC Link 把请求分发给 Backend 的各个任务。", "技术上可以简化，但那样就偏离了 NEXUS 标准，需要 NEXUS 审批。"],
+          ja: "この多層構成は NEXUS A2-1 テンプレートの標準です。NEXUS の資料でも、API Gateway は VPC エンドポイント経由の Private API Gateway、API Gateway から Backend へは NLB 経由と定められています。当方はその構成どおりに使っています。層ごとの役割は、ALB が入口、VPC エンドポイントが Private API Gateway への通路、API Gateway がトークンの検証、NLB が Backend への振り分けです。" },
+        { n: "Q11",
+          q: ["机器人没启动时，任务会怎样？", "ロボットが起動していないとき、処理対象はどうなりますか。"],
+          zh: ["处理对象在 Backend 里保持“等待”状态。积压由定时任务检测，并显示在画面上。"],
+          ja: "処理対象は「待ち」のまま Backend に残ります。滞留は定期ジョブで検知し、画面に表示します。" },
+        { n: "Q12",
+          q: ["ECR 是什么？为什么图上没有？", "ECR とは何ですか。なぜ図にないのですか。"],
+          zh: ["ECR 是存放容器镜像的仓库。NEXUS 流水线把镜像推到 ECR，ECS Fargate 从这里拉取后启动。它和运行时的通信无关，所以归在「NEXUS パイプライン」里，没有单独画。", "程序部署到 ECS（Fargate）上运行，ECR 只负责存放镜像。"],
+          ja: "ECR はコンテナイメージを保管するリポジトリです。イメージは ECR に登録（プッシュ）し、デプロイ先は ECS（Fargate）です。ECS が ECR からイメージを取得して起動します。実行時の通信には関係しないため、図では「NEXUS パイプライン」に含めています。" },
+        { n: "Q13",
+          q: ["密钥放在 VDI 上安全吗？", "シークレットを VDI に置いて安全ですか。"],
+          zh: ["密钥存在 Windows 凭据管理器里，不放在文件中。scope 只开放 `/rpa/*`，所有调用都记录审计日志。可以定期更换密钥（轮换方式和 NEXUS 确认）。"],
+          ja: "シークレットは Windows 資格情報マネージャーに保管し、ファイルには置きません。スコープは RPA 用 API だけに限定し、すべての呼び出しを監査ログに記録します。シークレットは定期的に交換でき、方法は NEXUS に確認します。" },
+        { n: "Q14",
+          q: ["RPA Runner 为什么出来两条线？", "RPA Runner からなぜ線が 2 本出ているのですか。"],
+          zh: ["两条都是 RPA 主动发起的，去处不同：①「トークン取得」：RPA → Cognito（NEXUS 共通认证），用客户端凭据换令牌；②「API 呼び出し（Bearer）」：RPA → Back ALB → API Gateway → NLB → Backend。", "先取令牌，再调 API。"],
+          ja: "どちらも RPA から開始する通信で、宛先が違います。1 本目は Cognito からトークンを取得する線、2 本目はそのトークンを付けて Back ALB 経由で API を呼ぶ線です。先にトークンを取得し、その後 API を呼びます。" },
+        { n: "Q15",
+          q: ["去 Cognito 那条线真的需要吗？能不能 RPA 只连后端？", "Cognito への線は本当に必要ですか。RPA は Backend だけに接続できませんか。"],
+          zh: ["需要。API Gateway 只放行带 Cognito 令牌（JWT）的请求，没有就返回 401，请求到不了 Backend。机器人不是“登录的人”，只能用自己的客户端 ID 和密钥向 Cognito 换令牌。", "开销很小：大约每小时一次 HTTPS 请求，令牌到期前一直复用。", "其他办法都不好：借用操作员的登录令牌，权限会和人混在一起；API Key 不是认证手段；让 /rpa/* 绕过检查等于在 NEXUS 标准上开口子。"],
+          ja: "必要です。API Gateway は Cognito のトークンがないリクエストを 401 で拒否するため、ロボットも Cognito からトークンを取得します。約 1 時間に 1 回の通信で、期限まで再利用します。" },
+        { n: "Q16",
+          q: ["RPA 去 Cognito 走哪条网络？要另开防火墙吗？", "RPA から Cognito へはどの経路を通りますか。FW を新たに開ける必要がありますか。"],
+          zh: ["NEXUS 资料第 3 步写明，浏览器经“DC FW → Direct Connect → NEXUS 共通 GD”访问认证服务。RPA 在同一台 VDI 上，走的是同一条路线。", "用户的浏览器登录时本来就要访问这里，所以大概率不用另开；需要确认的只是这条规则是否也适用于 VDI 上的 RPA 程序。"],
+          ja: "経路はブラウザのサインインと同じです。NEXUS 資料の手順 3 のとおり、DC FW → Direct Connect → NEXUS 共通 GD です。同じ VDI のブラウザもサインイン時に同じ宛先へ接続しますので、新たな開放は不要な可能性が高いと考えています。VDI 上の RPA にも同じルールが適用されるか、ご確認をお願いします。" },
+        { n: "Q17",
+          q: ["业务人员和 RPA 都在 VDI 上，两者的区别是什么？", "担当者も RPA も VDI 上にいますが、違いは何ですか。"],
+          zh: ["业务人员：用浏览器，在 GD 登录（MFA），用自己的令牌，权限是 Admin 或 Business User。", "RPA：用 UiPath，不登录 GD，用客户端凭据取令牌，只能调用 `/rpa/*`。", "审计日志里能区分是人操作的还是机器人操作的。"],
+          ja: "担当者はブラウザを使い、GD IDP で MFA を含むサインインを行い、自分のトークンで Admin または Business User の権限で操作します。RPA は UiPath で、GD IDP にはサインインせず、クライアントクレデンシャルでトークンを取得し、RPA 用 API だけを呼べます。監査ログでも、人の操作とロボットの操作を区別できます。" },
+        { n: "Q18",
+          q: ["HTML 和 ERB 的 API 一览有什么不同？", "HTML と ERB の API 一覧はどう違いますか。"],
+          zh: ["条数和 API ID 相同（136 条）。ERB 的 Appendix（API List 1/8～8/8）是英文版，只写 API 名；每条的概要看 HTML 的「API 一覧」标签页。"],
+          ja: "本数と API ID は同じです（136 本）。ERB の Appendix は英語版で API 名だけを記載しています。各 API の概要は HTML の「API 一覧」タブをご覧ください。" },
+        { n: "Q19",
+          q: ["为什么一定要用 API Gateway 检查令牌，Backend 自己检查不行吗？", "なぜ API Gateway でトークンを検証するのですか。Backend で検証してはいけませんか。"],
+          zh: ["按 NEXUS 标准，令牌在 API Gateway 统一检查，非法请求到不了业务程序。Backend 只负责授权，用 Verified Permissions 判断“能做什么”。", "认证（你是谁）在 API Gateway，授权（能做什么）在 Backend，各管一件事。"],
+          ja: "NEXUS の標準では、トークンは API Gateway でまとめて検証し、不正なリクエストは業務プログラムに届きません。Backend は認可だけを担当し、Verified Permissions で「何ができるか」を判定します。認証は API Gateway、認可は Backend と、役割を分けています。" },
+        { n: "Q20",
+          q: ["认证为什么是 SAML 2.0？资料上有写吗？", "認証はなぜ SAML 2.0 なのですか。資料に記載がありますか。"],
+          zh: ["NEXUS 资料写的是：Cognito 参照 Identity Center，Identity Center 把 GD IDP 设为 IdP（第 3、4 步）。", "协议由 AWS 规格决定：IAM Identity Center 接外部 IdP 用的是 SAML 2.0；Cognito 把 Identity Center 作为外部 IdP 接入时，用的也是 SAML 2.0 应用。"],
+          ja: "NEXUS の資料には、Cognito が Identity Center を参照し、Identity Center が GD IDP を IdP とする、と記載されています。IAM Identity Center の外部 IdP 連携は SAML 2.0 のため、GD IDP、IAM Identity Center、Cognito の間は SAML 2.0 になります。" },
+        { n: "Q21",
+          q: ["RPA 能不能直接从 ALB 后端走？", "RPA は Back ALB から直接入れますか。"],
+          zh: ["能，现在的设计就是直接走 Back ALB，不经过 Front ALB 和 Frontend：RPA（日产 VDI）→ DC FW → Direct Connect → ALB（后端）→ VPC Endpoint → API Gateway（JWT Authorizer）→ NLB → Backend ECS。", "依据：和 NEXUS 资料第 6 步“Browser →（ALB 経由）→ API Gateway”路线相同，只是发起方从浏览器换成了 RPA。", "唯一的区别在令牌：RPA 的令牌要用 client credentials 向 Cognito 取。这一点 NEXUS 资料没写，要 NEXUS 确认（确认事项 3）。"],
+          ja: "はい、現在の設計がその形です。RPA も Back ALB 経由で API Gateway を呼びます（手順 6 と同じ経路）。違いはトークンだけで、RPA はクライアントクレデンシャルで Cognito から取得します。この点は NEXUS 資料に記載がないため、RPA 用の M2M クライアントを発行いただけるか、ご確認をお願いします。" },
+        { n: "Q21-2",
+          q: ["RPA 能不能完全不经过 Cognito，直接通过后端 ALB 读取数据？", "RPA は Cognito を一切通らず、Back ALB から直接データを取得できませんか。"],
+          zh: ["按 A2-1 标准不行。API Gateway 是“Private, JWT Authorizer”（第 7 步）。没有 Cognito 签发的令牌，请求在 API Gateway 就被 401 挡回。", "想不经过 Cognito 只能改模板（给 /rpa/* 去掉 JWT 检查，或 Back ALB 直连 Backend），都需要 NEXUS 审批，不推荐。", "备选：因为是有人运行，机器人可以借用业务人员已登录的浏览器会话。好处是不用 M2M 客户端；坏处是画面一改机器人就要改，审计时分不清人和机器人。", "建议：方案 A = client credentials（现方案）；NEXUS 不能发 M2M 客户端时，方案 B = 借用登录会话。"],
+          ja: "A2-1 の標準ではできません。API Gateway は JWT Authorizer のため、Cognito のトークンなしでは Backend に届きません。RPA 用の M2M クライアントが発行できない場合は、有人実行ですので、担当者がサインイン済みのブラウザをロボットが利用する方式を代替案とします。ただし、その場合は人とロボットの操作を監査ログで区別しにくくなります。" },
+        { n: "Q22",
+          q: ["Cognito 是什么？和 Okta 一样吗？", "Cognito とは何ですか。Okta と同じですか。"],
+          zh: ["属于同一类：都是身份认证服务，都能签发令牌（JWT），都能接外部 IdP，也都支持机器对机器（client credentials）。", "但在本系统里分工不同：GD IDP 是日产的身份平台，负责账号、密码和 MFA；Cognito 是 NEXUS 共通认证里的令牌签发和联合中转，不保存日产用户的密码。", "Cognito 是 AWS 服务，ALB 和 API Gateway 可以直接对接，所以 NEXUS 选用了它。"],
+          ja: "Cognito は Okta と同じ種類の認証サービスですが、本構成ではユーザー認証（ID・パスワード・MFA）は GD IDP が行い、Cognito はその結果をアプリ用のトークン（JWT）に変換して発行する役割です。ALB と API Gateway がこのトークンを確認します。" },
+        { n: "Q23",
+          q: ["NEXUS 共通认证框里写的内容，哪些有资料依据？", "NEXUS 共通認証の箱に書いてある内容は、どれが資料に基づいていますか。"],
+          zh: ["Amazon Cognito + IAM Identity Center（NEXUS 管理）：资料第 2 步“NEXUS共通GD（に含まれるCognito）”、第 3 步（Cognito 参照 Identity Center）。这一行是框里的组成。", "GD IDP と SAML 2.0 で連携：资料第 3、4 步（GD IDP 是另一个去处，图上单独一个框）；协议是 AWS 规格（见 Q20）。", "Front ALB：サインイン確認：资料第 2 步。", "API Gateway：トークン検証：资料第 7 步，流程图“API Gateway (Private, JWT Authorizer)”。", "RPA：client credentials でトークン発行（要確認）：我们的方案，资料没写，要 NEXUS 确认。"],
+          ja: ["1 行目（Cognito と IAM Identity Center）：資料の手順 2・3 に基づきます。箱の中身です。", "2 行目（GD IDP と SAML 2.0 で連携）：手順 3・4 に基づきます。GD IDP は別の箱です。", "3 行目（Front ALB：サインイン確認）：手順 2。", "4 行目（API Gateway：トークン検証）：手順 7。", "5 行目（RPA：client credentials）：資料にはなく、こちらの提案です。NEXUS に確認をお願いしています。"] },
+        { n: "Q24",
+          q: ["画面调后端 API 是跨域吗？怎么处理？", "画面から Backend の API を呼ぶのはクロスオリジンですか。どう対応しますか。"],
+          zh: ["是跨域。画面从前端子域名加载，API 在后端子域名。", "在 API Gateway 设置 CORS：只允许前端子域名这一个来源，不用 `*`；允许的请求头是 Authorization、Content-Type、Idempotency-Key。", "浏览器会先发预检请求（`OPTIONS`）。它不带令牌，所以不做 JWT 校验；只返回 CORS 头，不返回任何数据。真正的 GET、POST 仍然要检查 JWT。", "不用 Cookie，只用 Bearer 令牌。RPA 不是浏览器，不受 CORS 影响。", "待确认：A2-1 模板里 CORS 是在 API Gateway 还是在 Backend 设置（确认事项 E1）。"],
+          ja: "画面（Front 用サブドメイン）から API（Back 用サブドメイン）はクロスオリジンのため、API Gateway で CORS を設定します。許可するオリジンは Front 用サブドメインだけです。プリフライトの OPTIONS はトークンを持たないため JWT 検証の対象外ですが、データは返しません。",
+          show: ["「Web UI → API」标签页的预检两行和黄色说明。", "「Web UI → API」タブのプリフライトの 2 行と黄色の補足。"] },
+        { n: "Q25",
+          q: ["报价单怎么进入平台？", "見積書はどのようにプラットフォームに入りますか。"],
+          zh: ["目前按这条路线说明：业务人员把报价单（和邮件）存到 SharePoint 的 AS 专用站点，再在画面上指定导入。平台通过 Graph 取得文件，由 AI 读出 PDF 和 Excel 里的数据，再和基准规则库对比、校验。", "另一条路线（平台自动导入共享邮箱里的报价邮件并建案件）还没有定。API 一览里的 SCR-24～27 对应这条路线，定下来之前先保留。"],
+          ja: "現在は、担当者が見積書を SharePoint の AS 専用サイトに保存し、画面から取込みを指定する方式でご説明しています。プラットフォームが Graph 経由でファイルを取得し、AI が PDF と Excel からデータを読み取り、基準ルールライブラリと照合して検証します。共有メールボックスの見積メールを自動で取り込む方式も案としてありますが、まだ決めていません。",
+          show: ["「アーキテクチャ図」的「Genpact ユーザー → SharePoint（保存）」那条线。", "「アーキテクチャ図」の「Genpact ユーザー → SharePoint（保存）」の線。"] },
+        { n: "Q26",
+          q: ["AWS 到 Microsoft 365 的出站通信是怎样的？", "AWS から Microsoft 365 への通信はどうなっていますか。"],
+          zh: ["只有 Backend ECS 向外连，方向只有 AWS → Microsoft 365，全部是 HTTPS 443。", "目的地只有 2 个：`graph.microsoft.com` 和 `login.microsoftonline.com`。", "Microsoft 365 不会主动连进 AWS：不用 Webhook，邮件靠 Worker 定时增量读取。", "待确认：出站走哪条路线（NAT 还是日产的代理），按 NEXUS 标准（确认事项 4）。"],
+          ja: "AWS から Microsoft 365 への通信は、Backend から graph.microsoft.com と login.microsoftonline.com への HTTPS（443）だけです。Microsoft 365 側から AWS へ接続することはありません。出口の経路（NAT／プロキシ）は NEXUS の標準に従いますので、確認させてください。" },
+        { n: "Q27",
+          q: ["API Gateway 为什么画在私有子网里？", "API Gateway はなぜプライベートサブネットの中に描いてあるのですか。"],
+          zh: ["API Gateway 是 AWS 托管服务，本体不在 VPC 里。VPC 里真正存在的只有它的 VPC Endpoint。", "图上为了让请求路线一眼能看懂，把它画在了子网里。如果 NEXUS 官方图把它画在 VPC 外，我们按官方画法改。"],
+          ja: "API Gateway は AWS のマネージドサービスで、VPC 内にあるのは VPC エンドポイントだけです。図では経路が分かるようにサブネット内に描いています。NEXUS の標準図に合わせて修正できます。" },
+        { n: "Q28",
+          q: ["SAM 在哪里审批？平台怎么知道审批结果？", "SAM はどこで承認しますか。プラットフォームは承認結果をどう知りますか。"],
+          zh: ["平台用共享邮箱给 SAM 发审批请求邮件（Graph）。", "SAM 在 GTOP 画面上审批，不登录平台，也不靠邮件回复。", "RPA 在「③ RFQ 审批」处理里从 GTOP 读取 SAM 的审批状态，回传给平台。"],
+          ja: "SAM は承認依頼メールを受け取り、GTOP の画面で承認します。承認状況は RPA が GTOP から読み取り、API でプラットフォームに登録します。",
+          show: ["「アーキテクチャ図」最上方「SAM → GTOP（承認）」那条线。", "「アーキテクチャ図」の一番上の「SAM → GTOP（承認）」の線。"] }
+      ]
+    },
+    {
+      t: ["C. 12/22 晚追加", "C. 12/22 夜に追加"],
+      items: [
+        { n: "Q29",
+          q: ["左侧「shared-services (NEXUS)」为什么是 3 个框？", "左の「shared-services (NEXUS)」はなぜ箱が 3 つなのですか。"],
+          zh: ["因为作用有 3 种：Route 53 / ACM 管 URL 和证书（和认证无关）；NEXUS 共通认证（Cognito + IAM Identity Center）负责确认是否已登录、签发和检查令牌；GD IDP 是用户输入 ID、密码和 MFA 的地方。", "GD IDP 不在「NEXUS 共通認証」框里。A2-1 资料把它们写成两个不同的去处（第 3 步去 NEXUS 共通 GD，第 4 步去 GD IDP）。"],
+          ja: "役割が 3 つ別だからです。一番上は URL と証明書です。真ん中が NEXUS 共通認証で、Cognito と IAM Identity Center です。サインイン済みかどうかの確認と、トークンの発行・検証を行います。一番下が GD IDP で、ユーザーが ID・パスワードと MFA でサインインする場所です。A2-1 資料でも、手順 3 と手順 4 で別の宛先として書かれています。" },
+        { n: "Q30",
+          q: ["用户的浏览器为什么既连 GD IDP，又连 Back ALB？", "利用者のブラウザは、なぜ GD IDP にも Back ALB にも接続するのですか。"],
+          zh: ["不是同时发生的，是先后两步。连 GD IDP 只是为了登录（A2-1 第 4 步，只在未登录时走一次）。", "登录完成后，浏览器里的 React 带着令牌经 Back ALB 调用后端 API（第 6 步），之后每次业务操作走的都是这条线。", "架构图画的是“浏览器会主动连接的所有对象”，不表示顺序。顺序看「サインイン」和「Web UI → API」两个标签页。"],
+          ja: "同時ではなく、順番に行う 2 つの段階です。GD IDP への接続はサインインのためだけで、未サインインのときに 1 回だけ行います。サインイン後は、ブラウザ上の React がトークンを付けて Back ALB 経由で API を呼びます。アーキテクチャ図は、ブラウザが接続を開始する相手をすべて描いたもので、順番は「サインイン」と「Web UI → API」のタブでご確認いただけます。" },
+        { n: "Q31",
+          q: ["Verified Permissions 管什么？平台自己有权限管理，可以不用它吗？", "Verified Permissions は何を管理しますか。プラットフォームに権限管理があるなら、使わなくてもよいのでは。"],
+          zh: ["它管的是“这个角色能不能做这个操作”。Backend 每收到一个请求，就带着“谁、做什么、对哪个对象”去问它，它回答允许或拒绝。", "规则只有 3 条：Admin 全部功能；Business User 业务功能（不能管理 Graph 连接）；RPA 客户端只能调用 RPA 用的 API。菜单、按钮的显示由平台自己的设置管。", "技术上可以只用平台自带的权限管理，但 A2-1 资料写的是必须用 Verified Permissions，所以保留，并向 NEXUS 确认能否代替（确认事项 15）。"],
+          ja: "Verified Permissions は「このロールがこの操作をしてよいか」を判定します。Backend がリクエストごとに「誰が・どの API を・どの対象に」を問い合わせます。ルールは 3 つで、Admin は全機能、Business User は業務機能、RPA は RPA 用 API だけです。A2-1 資料でアプリ側の認可に Verified Permissions を使うことが求められているため、設計に入れています。アプリ内の認可だけで代替できるかは、NEXUS に確認をお願いしています。" },
+        { n: "Q32",
+          q: ["去 Secrets Manager / KMS 和 Verified Permissions 的线，为什么是 Backend 发起的？", "Secrets Manager / KMS と Verified Permissions への線は、なぜ Backend から出ているのですか。"],
+          zh: ["Secrets Manager / KMS：Backend 启动和运行时去取数据库的连接信息、Graph 用的应用证书，并用 KMS 加解密令牌。A2-1 第 9 步也写着 Backend 连 Aurora 时从 Secrets Manager 取连接信息。", "Verified Permissions：每次收到请求，Backend 去问“这个角色能不能做这个操作”。", "Frontend 不放数据库和业务逻辑，所以这些调用都在持有数据的 Backend 一侧。"],
+          ja: "どちらも Backend が必要なときに呼び出すためです。Secrets Manager と KMS からは、データベースの接続情報と Graph 用のアプリ証明書を取得し、トークンの暗号化・復号を行います。A2-1 資料の手順 9 にも、Backend が Secrets Manager から Aurora の接続情報を取得すると書かれています。Verified Permissions には、リクエストごとに権限を問い合わせます。Frontend はデータベースも業務ロジックも持たないため、これらを呼びません。" },
+        { n: "Q33",
+          q: ["数据库用哪个端口？备份策略是什么？", "データベースのポートは何番ですか。バックアップの方針は。"],
+          zh: ["Aurora PostgreSQL，端口 5432，通信用 TLS。连接只有 Backend ECS → Aurora 这一条，安全组只允许 Backend。", "备份：每天增量（Aurora 自动备份，可恢复到保留期内任意时间点）、每周全量（快照）、保留 1 个月。存储和备份都用 KMS 加密。", "待确认：A2-1 模板的保留期默认值、每周快照的取法（确认事项 14）。"],
+          ja: "Amazon Aurora PostgreSQL で、ポートは 5432、通信は TLS です。接続は Backend ECS から Aurora への 1 本だけで、セキュリティグループで Backend のみ許可します。バックアップは、毎日の増分、週 1 回のフル、保持 1 か月の方針です。保持期間と週次スナップショットの取得方法は、NEXUS に確認をお願いしています。" },
+        { n: "Q34",
+          q: ["API 一览里，哪些是对外公开的 API，哪些是内部逻辑？要不要分开标？", "API 一覧のうち、外部に公開する API と内部の処理はどれですか。区別して示す必要はありますか。"],
+          zh: ["不用另外标。一览里的 136 条全部是同一种接口：从日产网络（VDI）经 Back ALB → API Gateway 进到 Backend，都要过令牌校验和 Verified Permissions 的授权。里面没有混着内部逻辑。", "调用方只有两种：浏览器里的 React（业务画面 41、主数据 41、系统管理 25、Graph 对接管理 18，共 125 条）和 VDI 上的 RPA（11 条）。每一组开头写了「呼び出し元」，每一行有「ロール」一栏，已经标明谁能调用。", "没有对互联网公开的 API，也没有提供给其他系统的 API。日文说「外部公開」容易被理解成这两种，所以回答时先说“没有”。", "内部逻辑不是 API，所以不在一览里：邮件增量同步、发信队列、Graph 令牌刷新、催促、RPA 锁监控、AI 读取和校验，都是 Backend 的后台任务，不经过 API Gateway，外面调不到。Backend 到 Microsoft Graph、Bedrock、Textract 是出站调用，也不是我们提供的 API。", "两点容易混：① 系统管理里的「定期ジョブ」API（Admin 专用）是管理后台任务的画面用接口（看列表、改间隔、手动执行），不是后台任务本身；② Frontend 的 `GET /token` 是 A2-1 模板里的令牌交接，走 Front ALB，不算在 136 条里。"],
+          ja: "API 一覧の 136 本は、すべて Back ALB と API Gateway を通る API です。呼び出し元は、ブラウザの画面と VDI 上の RPA の 2 つだけで、他システム向けやインターネット向けに公開する API はありません。どの API を誰が呼べるかは、各グループの「呼び出し元」と各行の「ロール」に記載しています。メール同期やトークン更新などの内部処理は Backend のジョブで、API としては公開していません。",
+          show: ["「API 一覧」标签页：每一组开头的「呼び出し元」和每一行的「ロール」一栏。", "「API 一覧」タブ：各グループ先頭の「呼び出し元」と、各行の「ロール」列。"] }
+      ]
+    }
+  ]
+};
+
+// Glossary: what each term is and why this system uses it. Pairs are [zh, ja].
+DATA.terms = {
+  intro: [
+    "架构图、时序图和 ERB 里出现的名词。每个名词写两件事：它是什么，以及本系统为什么用它。可以用右上角的搜索框查找。",
+    "アーキテクチャ図・シーケンス図・ERB に出てくる用語です。用語ごとに「何か」と「本システムでなぜ使うか」を書いています。右上の検索欄で探せます。"
+  ],
+  cats: [
+    {
+      t: ["一、整体和网络", "1. 全体とネットワーク"],
+      items: [
+        { k: "NEXUS",
+          what: ["日产的 AWS 共通平台。提供账号、网络、共通认证、部署流水线等现成的部件和模板。", "日産様の AWS 共通基盤です。アカウント、ネットワーク、共通認証、デプロイのパイプラインなどの部品とテンプレートを提供します。"],
+          why: ["日产的系统要建在 NEXUS 上。照它的模板做，入口、安全检查、日志都和日产其他系统一致，审查也最容易通过。", "日産様のシステムは NEXUS 上に構築します。テンプレートどおりに作ると、入口・セキュリティ・ログが他のシステムと同じになり、審査も通りやすくなります。"] },
+        { k: "A2-1 テンプレート", full: "B2E 向け",
+          what: ["NEXUS 的一种模板，面向公司内部用户（B2E）的 Web 应用。结构是 Front ALB → Frontend ECS，以及 Back ALB → VPC Endpoint → Private API Gateway → NLB → Backend ECS → Aurora。", "NEXUS のテンプレートの 1 つで、社内利用者向け（B2E）の Web アプリ用です。構成は Front ALB → Frontend ECS と、Back ALB → VPC Endpoint → Private API Gateway → NLB → Backend ECS → Aurora です。"],
+          why: ["本平台的使用者是日产网络内的业务人员，符合 B2E。入口到数据库的结构全部照这个模板，我们没有增减层。", "本プラットフォームの利用者は日産ネットワーク内の担当者で、B2E に当たります。入口からデータベースまでの構成はテンプレートどおりで、層の追加・削除はしていません。"] },
+        { k: "VPC", full: "Virtual Private Cloud",
+          what: ["AWS 上一块和外部隔离的私有网络，相当于自己的局域网。", "AWS 上の、外部から分離されたプライベートなネットワークです。自社の LAN に当たります。"],
+          why: ["平台的所有部件都放在 VPC 里，外部不能直接访问。", "プラットフォームの部品はすべて VPC 内に置き、外部から直接アクセスできないようにします。"] },
+        { k: "Private Subnet", full: "プライベートサブネット",
+          what: ["VPC 里不能从互联网直接访问的区域。", "VPC の中で、インターネットから直接アクセスできない領域です。"],
+          why: ["前端层和后端层都放在私有子网里，只能从日产网络经 Direct Connect 进来。平台不对互联网公开。", "Front 層も Back 層もプライベートサブネットに置き、日産ネットワークから Direct Connect 経由でのみ入れます。インターネットには公開しません。"] },
+        { k: "Direct Connect ／ DC FW",
+          what: ["Direct Connect 是日产网络和 AWS 之间的专线。DC FW 是数据中心一侧的防火墙。", "Direct Connect は日産ネットワークと AWS を結ぶ専用線です。DC FW はデータセンター側のファイアウォールです。"],
+          why: ["VDI 上的浏览器和 RPA 都经“DC FW → Direct Connect”到达 AWS。所以图上的箭头方向（谁发起连接）直接决定防火墙要开哪个方向。", "VDI 上のブラウザと RPA は「DC FW → Direct Connect」を通って AWS に届きます。図の矢印の向き（どちらが接続を開始するか）が、FW を開ける向きになります。"] },
+        { k: "Route 53",
+          what: ["AWS 的 DNS（域名解析）服务。", "AWS の DNS（名前解決）サービスです。"],
+          why: ["把两个子域名（前端用、后端用）解析到各自的 ALB。由 NEXUS 提供，我们只需要决定子域名的名字。", "2 つのサブドメイン（Front 用・Back 用）をそれぞれの ALB に解決します。NEXUS が提供し、こちらはサブドメイン名を決めるだけです。"] },
+        { k: "ACM", full: "AWS Certificate Manager",
+          what: ["AWS 的证书管理服务，发放并自动更新 HTTPS 证书。", "AWS の証明書管理サービスで、HTTPS 証明書を発行し、自動で更新します。"],
+          why: ["两个子域名的 HTTPS 证书由它发放，装在 ALB 上。由 NEXUS 发放。", "2 つのサブドメインの HTTPS 証明書を発行し、ALB に設定します。NEXUS が発行します。"] },
+        { k: "サブドメイン（Front 用・Back 用）",
+          what: ["平台的两个网址。前端子域名用来打开画面，后端子域名用来调用 API。", "プラットフォームの 2 つの URL です。Front 用サブドメインは画面、Back 用サブドメインは API の呼び出しに使います。"],
+          why: ["A2-1 模板规定要输入 2 个子域名。因为两者不同，画面调 API 属于跨域，需要 CORS。", "A2-1 テンプレートで 2 つのサブドメインを入力する決まりです。2 つが異なるため、画面から API の呼び出しはクロスオリジンになり、CORS が必要です。"] },
+        { k: "ALB", full: "Application Load Balancer",
+          what: ["应用层（HTTP/HTTPS）的负载均衡器，是请求的入口。", "アプリケーション層（HTTP/HTTPS）のロードバランサーで、リクエストの入口です。"],
+          why: ["Front ALB 是画面的入口，并和 Cognito 配合检查是否已登录。Back ALB 是 API 的入口，浏览器里的 React 和 RPA 都从这里进来；它是从日产网络进入私有 API Gateway 的唯一入口。", "Front ALB は画面の入口で、Cognito と連携してサインイン済みかを確認します。Back ALB は API の入口で、ブラウザの React と RPA がここから入ります。日産ネットワークから Private API Gateway に入る唯一の入口です。"] },
+        { k: "VPC Endpoint", full: "VPC エンドポイント",
+          what: ["从 VPC 内部访问 AWS 服务的私有通道，不经过互联网。", "VPC の中から AWS のサービスに、インターネットを通らずにアクセスするための通路です。"],
+          why: ["私有 API Gateway 只能通过它访问。Bedrock、Textract、Secrets Manager、KMS、CloudWatch、Verified Permissions 也经 VPC Endpoint 调用。", "Private API Gateway にはここを通ってのみアクセスできます。Bedrock、Textract、Secrets Manager、KMS、CloudWatch、Verified Permissions も VPC エンドポイント経由で呼びます。"] },
+        { k: "API Gateway（Private）",
+          what: ["AWS 的 API 管理服务。Private 类型不在公网上，只能从 VPC 内访问。它是托管服务，本体不在 VPC 里。", "AWS の API 管理サービスです。Private タイプは公開されず、VPC 内からのみアクセスできます。マネージドサービスで、本体は VPC の中にはありません。"],
+          why: ["统一检查令牌（JWT）：签名、有效期、签发方，不合格返回 401，非法请求到不了 Backend。API 用 OpenAPI 定义后登记在这里，CORS 也在这里设置。", "トークン（JWT）の署名・有効期限・発行者をまとめて検証し、不正なら 401 を返すため、不正なリクエストは Backend に届きません。API は OpenAPI で定義してここに登録し、CORS もここで設定します。"] },
+        { k: "JWT Authorizer",
+          what: ["API Gateway 的一个功能：收到请求时自动检查 JWT。", "API Gateway の機能で、リクエストを受けたときに JWT を自動で検証します。"],
+          why: ["A2-1 第 7 步的“认证检查”就是它。所以 RPA 也必须有 Cognito 签发的令牌。", "A2-1 の手順 7 の「認証検証」がこれです。そのため、RPA も Cognito が発行したトークンが必要です。"] },
+        { k: "NLB ／ VPC Link", full: "Network Load Balancer",
+          what: ["NLB 是网络层（TCP）的负载均衡器。VPC Link 是 API Gateway 连到 VPC 内部的通道。", "NLB はネットワーク層（TCP）のロードバランサーです。VPC Link は API Gateway から VPC 内部へ接続する通路です。"],
+          why: ["API Gateway 经 VPC Link 接到 NLB，NLB 再把请求分发给 Backend 的各个任务。容器的 IP 变了、跨可用区也能跟上。这是 A2-1 第 8 步的标准结构。", "API Gateway は VPC Link で NLB に接続し、NLB が Backend の各タスクに振り分けます。コンテナの IP が変わっても、複数 AZ でも追従できます。A2-1 手順 8 の標準構成です。"] },
+        { k: "CORS", full: "Cross-Origin Resource Sharing",
+          what: ["浏览器的安全规则：网页调用另一个域名的 API 时，对方必须明确允许。浏览器会先发一个 OPTIONS 预检请求确认。", "ブラウザのセキュリティルールです。Web ページが別のドメインの API を呼ぶとき、相手側が明示的に許可する必要があります。ブラウザは先に OPTIONS のプリフライトで確認します。"],
+          why: ["画面在前端子域名，API 在后端子域名，属于跨域。在 API Gateway 只允许前端子域名这一个来源。RPA 不是浏览器，不受影响。", "画面は Front 用、API は Back 用のサブドメインのため、クロスオリジンです。API Gateway で Front 用サブドメインだけを許可します。RPA はブラウザではないため対象外です。"] },
+        { k: "HTTPS ／ TLS",
+          what: ["加密的通信方式。HTTPS 是用 TLS 加密的 HTTP，端口是 443。", "暗号化された通信方式です。HTTPS は TLS で暗号化した HTTP で、ポートは 443 です。"],
+          why: ["进入平台的通信、去 Microsoft 365 的通信全部是 HTTPS 443。Backend 到 Aurora 是 PostgreSQL 的 5432 端口加 TLS。", "プラットフォームへの通信、Microsoft 365 への通信はすべて HTTPS 443 です。Backend から Aurora は PostgreSQL の 5432 番ポートで、TLS を使います。"] }
+      ]
+    },
+    {
+      t: ["二、认证和授权", "2. 認証と認可"],
+      items: [
+        { k: "認証 と 認可",
+          what: ["认证 = 确认“你是谁”。授权 = 决定“你能做什么”。", "認証 =「誰か」を確認すること。認可 =「何ができるか」を決めること。"],
+          why: ["本系统分开做：认证交给 NEXUS（GD IDP 登录、API Gateway 检查令牌）；授权由应用侧做（Backend 问 Verified Permissions）。", "本システムでは分けています。認証は NEXUS（GD IDP でサインイン、API Gateway でトークン検証）、認可はアプリ側（Backend が Verified Permissions に問い合わせ）です。"] },
+        { k: "GD IDP",
+          what: ["日产的身份平台（IdP）。用户在这里输入日产 ID、密码并通过 MFA。", "日産様の ID 基盤（IdP）です。利用者はここで日産の ID・パスワードを入力し、MFA を通過します。"],
+          why: ["平台不自己管账号和密码，全部交给它。Genpact 用户以协力公司 ID 登记在这里。", "プラットフォームは ID とパスワードを自分で管理せず、すべてここに任せます。Genpact の利用者は協力会社の ID としてここに登録します。"] },
+        { k: "IAM Identity Center",
+          what: ["AWS 的统一登录服务。可以把外部 IdP 接进 AWS。", "AWS のシングルサインオンのサービスです。外部の IdP を AWS に接続できます。"],
+          why: ["在 NEXUS 共通认证里，它夹在 GD IDP 和 Cognito 中间：把 GD IDP 设为 IdP，再被 Cognito 参照。细节由 NEXUS 管理。", "NEXUS 共通認証の中で、GD IDP と Cognito の間に入ります。GD IDP を IdP とし、Cognito から参照されます。詳細は NEXUS が管理します。"] },
+        { k: "Amazon Cognito",
+          what: ["AWS 的认证服务，负责签发令牌（JWT）。和 Okta 属于同一类。", "AWS の認証サービスで、トークン（JWT）を発行します。Okta と同じ種類です。"],
+          why: ["NEXUS 共通认证用它签发令牌。它不保存日产用户的密码，只是把 GD IDP 的登录结果换成应用能用的令牌，交给 ALB 和 API Gateway 检查。RPA 的令牌也从它取（要确认）。", "NEXUS 共通認証がトークンの発行に使います。日産の利用者のパスワードは持たず、GD IDP のサインイン結果をアプリ用のトークンに変換します。ALB と API Gateway がそれを確認します。RPA のトークンもここから取得します（要確認）。"] },
+        { k: "SAML 2.0",
+          what: ["在不同系统之间传递“这个人已经登录”的标准协议。靠浏览器的重定向传递，服务器之间不直接通信。", "システム間で「この人はサインイン済み」という結果を渡す標準のプロトコルです。ブラウザのリダイレクトで渡し、サーバ同士は直接通信しません。"],
+          why: ["GD IDP、IAM Identity Center、Cognito 之间用它。所以图上用虚线（信任关系）表示，不是通信线。", "GD IDP、IAM Identity Center、Cognito の間で使います。そのため図では点線（信頼関係）で表し、通信の線ではありません。"] },
+        { k: "MFA ／ SSO",
+          what: ["MFA 是多要素认证（密码之外再加一种确认）。SSO 是登录一次就能用多个系统。", "MFA は多要素認証（パスワードに加えてもう 1 つの確認）です。SSO は 1 回のサインインで複数のシステムを使えることです。"],
+          why: ["用户的 MFA 由 GD IDP 执行，平台不做。浏览器里的 GD 会话还有效时可以直接通过。机器人过不了 MFA，所以 RPA 不走画面登录。", "利用者の MFA は GD IDP が実施し、プラットフォームでは行いません。ブラウザの GD セッションが有効なら、そのまま通ることがあります。ロボットは MFA を通過できないため、RPA は画面からサインインしません。"] },
+        { k: "JWT ／ アクセストークン ／ Bearer",
+          what: ["JWT 是带签名的令牌，里面写着是谁、有效期、签发方。访问令牌是调用 API 时出示的 JWT。Bearer 是把令牌放在 Authorization 请求头里发送的方式。", "JWT は署名付きのトークンで、誰か・有効期限・発行者が入っています。アクセストークンは API を呼ぶときに提示する JWT です。Bearer は、トークンを Authorization ヘッダーに入れて送る方式です。"],
+          why: ["画面和 RPA 调 API 时都要带 Cognito 签发的访问令牌。不用 Cookie，只用 Bearer。", "画面も RPA も、API を呼ぶときは Cognito が発行したアクセストークンを付けます。Cookie は使わず、Bearer だけです。"] },
+        { k: "OAuth 2.0 client credentials ／ M2M ／ scope",
+          what: ["程序（不是人）用自己的客户端 ID 和密钥换令牌的方式，也叫机器对机器（M2M）。scope 是令牌里写明的“可用范围”。", "プログラム（人ではない）が、自分のクライアント ID とシークレットでトークンを取得する方式です。M2M とも呼びます。スコープは、トークンに書かれた「使える範囲」です。"],
+          why: ["RPA 不是登录的人，过不了 MFA，所以用这种方式。scope 设为 rpa，只能调用 RPA 用的 API。这个客户端要请 NEXUS 发放。", "RPA はサインインする人ではなく、MFA も通過できないため、この方式を使います。スコープは rpa で、RPA 用 API だけを呼べます。クライアントは NEXUS に発行をお願いします。"] },
+        { k: "Amazon Verified Permissions", full: "Cedar ポリシー",
+          what: ["AWS 的授权服务。把“谁能做什么”写成策略（Cedar 语言），应用去问它“允许吗”。", "AWS の認可サービスです。「誰が何をできるか」をポリシー（Cedar 言語）で書き、アプリが「許可か」を問い合わせます。"],
+          why: ["A2-1 资料要求应用侧用它做授权，不做的话能访问到的人都能用。本系统只放 3 条规则：Admin 全部功能、Business User 业务功能、RPA 只能调 RPA 用的 API。能否用平台自带的权限管理代替，正在向 NEXUS 确认。", "A2-1 資料で、アプリ側の認可に使うことが求められています。実装しないと、到達できる全員が使えてしまいます。本システムのルールは 3 つで、Admin は全機能、Business User は業務機能、RPA は RPA 用 API だけです。アプリ内の認可で代替できるかは NEXUS に確認中です。"] },
+        { k: "ロール（Admin ／ Business User）",
+          what: ["登录平台的两种角色。Business User 是 VP、SDL、OM、PL、Staff；Admin 除了业务功能，还管理 Graph 连接、主数据、用户和角色。", "プラットフォームにサインインする 2 つのロールです。Business User は VP・SDL・OM・PL・Staff。Admin は業務機能に加えて、Graph 接続、マスタ、ユーザーとロールを管理します。"],
+          why: ["登录的只有这两种。日产 Buyer 只用邮件，SAM 在 GTOP 审批，都不登录平台。", "サインインするのはこの 2 つだけです。日産の Buyer はメールのみ、SAM は GTOP で承認し、どちらもサインインしません。"] }
+      ]
+    },
+    {
+      t: ["三、运行环境和数据", "3. 実行環境とデータ"],
+      items: [
+        { k: "コンテナ ／ ECS ／ Fargate",
+          what: ["容器是把程序和它需要的环境打包在一起的运行单位。ECS 是 AWS 运行容器的服务。Fargate 是不用自己管服务器的运行方式。", "コンテナは、プログラムと必要な環境をまとめた実行単位です。ECS は AWS のコンテナ実行サービスです。Fargate は、サーバーを自分で管理しない実行方式です。"],
+          why: ["A2-1 模板规定用 ECS Fargate。本系统有 Frontend 和 Backend 两个 ECS 服务，各运行 2 个以上任务，分布在 2 个可用区。", "A2-1 テンプレートで ECS Fargate を使う決まりです。本システムは Frontend と Backend の 2 つの ECS サービスで、それぞれ 2 タスク以上を 2 つの AZ に配置します。"] },
+        { k: "Frontend ECS", full: "React + .NET",
+          what: ["前端容器。向浏览器提供 React 画面，并在服务器端把 ALB 附带的令牌交给 React（`GET /token`）。", "Front 側のコンテナです。ブラウザに React の画面を配信し、ALB が付けたトークンをサーバ側で取り出して React に渡します（`GET /token`）。"],
+          why: ["A2-1 第 6 步写明令牌只能在 Frontend ECS 的服务器端取到，所以需要这个服务器端的部分。它不连数据库，不放业务逻辑，自己也不调用 Backend。", "A2-1 手順 6 に、トークンは Frontend ECS のサーバ側でのみ取得できるとあるため、サーバ側の部分が必要です。データベースには接続せず、業務ロジックも持たず、自身は Backend を呼びません。"] },
+        { k: "Backend ECS", full: "API + Worker（.NET）",
+          what: ["后端容器。API 处理画面和 RPA 的请求；Worker 在后台处理邮件、SharePoint、AI 和 Graph 令牌。", "Back 側のコンテナです。API は画面と RPA のリクエストを処理し、Worker はメール、SharePoint、AI、Graph トークンをバックグラウンドで処理します。"],
+          why: ["业务的核心。只有它访问数据库、调用 Graph 和 AI。至少常驻 1 个任务跑后台处理；定时任务用数据库锁防止重复执行。", "業務の中心です。データベース、Graph、AI にアクセスするのはここだけです。バックグラウンド処理のため最低 1 タスクは常時稼働し、定期ジョブは DB ロックで重複実行を防ぎます。"] },
+        { k: "ECR", full: "Elastic Container Registry",
+          what: ["存放容器镜像的仓库。", "コンテナイメージを保管するリポジトリです。"],
+          why: ["流水线把镜像推到 ECR，ECS 从这里拉取后启动。程序运行在 ECS 上，ECR 只负责存放。图上包含在「NEXUS パイプライン」里。", "パイプラインがイメージを ECR に登録し、ECS がここから取得して起動します。プログラムが動くのは ECS で、ECR は保管だけです。図では「NEXUS パイプライン」に含めています。"] },
+        { k: "NEXUS パイプライン", full: "Bitbucket ／ Veracode ／ Promotion",
+          what: ["NEXUS 提供的自动构建和部署机制。代码放在 Bitbucket，过程中用 Veracode 做安全扫描。", "NEXUS が提供する自動ビルド・デプロイの仕組みです。コードは Bitbucket に置き、途中で Veracode のセキュリティスキャンを行います。"],
+          why: ["推到 dev 分支自动部署到开发环境；合并到 qa、main 分别部署到 QA 和生产环境，要走申请审批（Promotion）。滚动部署，不停机。", "dev ブランチへのプッシュで開発環境に自動デプロイします。qa・main へのマージで QA・本番にデプロイし、申請と承認（Promotion）が必要です。ローリングデプロイで停止はありません。"] },
+        { k: "Amazon Aurora PostgreSQL",
+          what: ["AWS 的托管关系型数据库，兼容 PostgreSQL。端口 5432。", "AWS のマネージドなリレーショナルデータベースで、PostgreSQL 互換です。ポートは 5432 です。"],
+          why: ["A2-1 模板的数据库。保存案件数据、状态历史、任务、日志、加密后的 Graph 令牌、发信队列。只有 Backend 能连（TLS），存储用 KMS 加密。文件本体不放这里。", "A2-1 テンプレートのデータベースです。案件データ、ステータス履歴、ジョブ、ログ、暗号化した Graph トークン、送信キューを保存します。接続できるのは Backend だけ（TLS）で、保存データは KMS で暗号化します。ファイル本体は入れません。"] },
+        { k: "マルチ AZ",
+          what: ["AZ（可用区）是同一区域里相互独立的数据中心。多可用区就是跨多个 AZ 部署。", "AZ（アベイラビリティゾーン）は、同じリージョン内の独立したデータセンターです。マルチ AZ は複数の AZ にまたがって配置することです。"],
+          why: ["一个 AZ 出故障时服务不中断：两个 ECS 服务各跨 2 个 AZ，Aurora 是主备结构。", "1 つの AZ に障害があってもサービスを続けるためです。2 つの ECS サービスはそれぞれ 2 つの AZ にまたがり、Aurora はマスター／スタンバイ構成です。"] },
+        { k: "バックアップ（増分 ／ フル ／ PITR ／ スナップショット）",
+          what: ["增量备份只存变化的部分，全量备份存全部。PITR 是恢复到某个时间点。快照是某一时刻的完整副本。", "増分バックアップは変更分だけ、フルバックアップは全体を保存します。PITR は特定の時点に戻す復元です。スナップショットは、ある時点の完全な複製です。"],
+          why: ["方针是每天增量、每周全量、保留 1 个月。对应到 Aurora：每天增量 = 自动备份（连续增量，可恢复到任意时间点）；每周全量 = 每周一次快照。", "方針は、毎日の増分、週 1 回のフル、保持 1 か月です。Aurora では、毎日の増分 = 自動バックアップ（連続的な増分、任意の時点に復元可能）、週次のフル = 週 1 回のスナップショットです。"] },
+        { k: "RTO ／ RPO",
+          what: ["RTO 是故障后多久恢复服务。RPO 是最多丢失多长时间的数据。", "RTO は、障害からサービスを復旧するまでの時間です。RPO は、失ってもよいデータの最大の時間幅です。"],
+          why: ["目标值还没定，要日产决定。我方提案：RTO 4 小时以内，RPO 最长 5 分钟（靠 Aurora 的时间点恢复）。", "目標値は未定で、日産様に決めていただきます。こちらの提案は、RTO 4 時間以内、RPO 最大 5 分（Aurora のポイントインタイムリカバリ）です。"] },
+        { k: "Secrets Manager ／ KMS",
+          what: ["Secrets Manager 是存放密码和凭据的服务。KMS 是管理加密密钥的服务。", "Secrets Manager は、パスワードや認証情報を保管するサービスです。KMS は、暗号鍵を管理するサービスです。"],
+          why: ["数据库的连接信息、Graph 用的应用证书放在 Secrets Manager，不写进代码。Graph 的刷新令牌用 KMS 的数据密钥加密后存进 Aurora（信封加密）。由 Backend 在需要时读取。", "データベースの接続情報と Graph 用のアプリ証明書は Secrets Manager に置き、コードには書きません。Graph のリフレッシュトークンは KMS のデータキーで暗号化して Aurora に保存します（エンベロープ暗号化）。Backend が必要なときに取得します。"] },
+        { k: "CloudWatch ／ CloudTrail",
+          what: ["CloudWatch 是监控和日志服务。CloudTrail 记录 AWS 上的操作（由 NEXUS 提供）。", "CloudWatch は監視とログのサービスです。CloudTrail は AWS 上の操作を記録します（NEXUS が提供）。"],
+          why: ["集中收集两个 ECS 的日志和指标。任务停止、API 报错、后台任务失败、Graph 令牌失效时告警。告警不通过 Graph 的邮件发送，因为 Graph 出问题时邮件也发不出去。", "2 つの ECS のログとメトリクスを集めます。タスク停止、API エラー、ジョブ失敗、Graph トークン失効のときにアラームを出します。アラームに Graph のメールは使いません。Graph に問題があるとメールも送れないためです。"] },
+        { k: "監査ログ",
+          what: ["记录“谁在什么时候做了什么”的日志。", "「誰が・いつ・何をしたか」を記録するログです。"],
+          why: ["应用的审计日志存在 Aurora：登录和登出、角色和权限的变更、授权判断（拒绝）、管理操作（Graph 连接、主数据）、RPA 的 API 调用。能区分是人还是机器人的操作。保存期还在确认。", "アプリの監査ログは Aurora に保存します。サインイン・サインアウト、ロールと権限の変更、認可の判定（拒否）、管理操作（Graph 接続、マスタ）、RPA の API 呼び出しが対象です。人とロボットの操作を区別できます。保存期間は確認中です。"] }
+      ]
+    },
+    {
+      t: ["四、Microsoft 365", "4. Microsoft 365"],
+      items: [
+        { k: "Microsoft Graph API",
+          what: ["访问 Microsoft 365（邮件、SharePoint 等）的官方统一接口（REST）。", "Microsoft 365（メール、SharePoint など）にアクセスする公式の統一 API（REST）です。"],
+          why: ["平台通过它增量读取邮件、发送邮件、读写 SharePoint 文件。只有 Backend 调用，方向只有 AWS → Microsoft 365。", "プラットフォームはこれを使って、メールの差分取得、メール送信、SharePoint のファイルの読み書きを行います。呼ぶのは Backend だけで、向きは AWS → Microsoft 365 だけです。"] },
+        { k: "Microsoft Entra ID",
+          what: ["微软的身份认证服务（原 Azure AD），签发访问 Graph 的令牌。", "Microsoft の認証サービス（旧 Azure AD）で、Graph にアクセスするためのトークンを発行します。"],
+          why: ["平台在这里登记为应用。Admin 用服务账号登录授权后，Entra ID 签发令牌。目的地是 login.microsoftonline.com。", "プラットフォームをアプリとしてここに登録します。Admin がサービスアカウントでサインインして許可すると、Entra ID がトークンを発行します。宛先は login.microsoftonline.com です。"] },
+        { k: "委任アクセス ／ サービスアカウント",
+          what: ["委托访问是程序“代表某个用户”访问数据的方式，能访问的范围不超过这个用户本人的权限。服务账号是专门给系统用的账号。", "委任アクセスは、プログラムが「あるユーザーの代わりに」データにアクセスする方式で、範囲はそのユーザー本人の権限を超えません。サービスアカウントは、システム専用のアカウントです。"],
+          why: ["平台用服务账号的委托访问。实际能访问的只有服务账号被加入的共享邮箱和 AS 专用站点，范围靠这个来限制。这是 12/14 评审时定下的方式。", "プラットフォームはサービスアカウントによる委任アクセスを使います。実際にアクセスできるのは、サービスアカウントを追加した共有メールボックスと AS 専用サイトだけで、これで範囲を制限します。12/14 のレビューで決まった方式です。"] },
+        { k: "4 つの権限（スコープ）",
+          what: ["`Mail.ReadWrite.Shared`（读写共享邮箱）、`Mail.Send.Shared`（从共享邮箱发信）、`Sites.ReadWrite.All`（读写站点）、`offline_access`（取得刷新令牌）。", "`Mail.ReadWrite.Shared`（共有メールボックスの読み書き）、`Mail.Send.Shared`（共有メールボックスから送信）、`Sites.ReadWrite.All`（サイトの読み書き）、`offline_access`（リフレッシュトークンの取得）。"],
+          why: ["只申请业务需要的 4 个。权限是按“种类”授权的，不绑定某个邮箱或站点；追加邮箱和站点时不用改授权。", "業務に必要な 4 つだけです。権限は「種類」で許可するもので、特定のメールボックスやサイトには結び付きません。メールボックスやサイトを追加しても、許可の変更は不要です。"] },
+        { k: "共有メールボックス ／ AS 専用サイト",
+          what: ["共享邮箱是多人共用的业务邮箱。AS 专用站点是给本业务单独建的 SharePoint 站点。", "共有メールボックスは、複数人で使う業務用のメールボックスです。AS 専用サイトは、本業務のために用意する SharePoint サイトです。"],
+          why: ["和 Buyer 的邮件往来、给 SAM 的审批请求都用共享邮箱（`/users/{共享邮箱}/...`）。报价单和邮件的文件放在专用站点，数据库只记 ID 和链接。", "Buyer とのメールと SAM への承認依頼は共有メールボックスを使います（`/users/{共有メールボックス}/...`）。見積書とメールのファイルは専用サイトに置き、データベースには ID とリンクだけを記録します。"] },
+        { k: "リフレッシュトークン ／ MSAL",
+          what: ["访问令牌有效期很短（约 1 小时）。刷新令牌用来在不重新登录的情况下取得新的访问令牌。MSAL 是微软官方的认证库。", "アクセストークンの有効期限は短い（約 1 時間）ため、リフレッシュトークンを使って、再サインインなしで新しいアクセストークンを取得します。MSAL は Microsoft 公式の認証ライブラリです。"],
+          why: ["Backend 用 MSAL 自动更新令牌。刷新令牌加密后存进 Aurora。服务账号的密码每 60 天变更时刷新令牌会失效，由 Admin 重新登录恢复。", "Backend が MSAL でトークンを自動更新します。リフレッシュトークンは暗号化して Aurora に保存します。サービスアカウントのパスワードが 60 日ごとに変わるとリフレッシュトークンが失効するため、Admin が再度サインインして復旧します。"] },
+        { k: "差分取得（delta ／ deltaLink）",
+          what: ["Graph 的功能：只取上次之后有变化的邮件。deltaLink 是“读到哪里了”的书签。", "Graph の機能で、前回以降に変わったメールだけを取得します。deltaLink は「どこまで読んだか」のしおりです。"],
+          why: ["Worker 定时用它读取共享邮箱，不用 Webhook，所以 Microsoft 365 不需要连进 AWS。保存完成后才更新 deltaLink，中途失败也不会漏读。", "Worker が定期的にこれで共有メールボックスを読みます。Webhook は使わないため、Microsoft 365 から AWS への接続は不要です。保存が完了してから deltaLink を更新するため、途中で失敗しても取りこぼしません。"] },
+        { k: "Outbox ／ 冪等キー（Idempotency-Key）",
+          what: ["Outbox 是发信队列：先把要发的邮件存进数据库，再由后台任务发送。幂等键是给一次操作起的唯一编号，同一个编号重复来时只处理一次。", "Outbox は送信キューで、送るメールを先にデータベースに保存し、バックグラウンドのジョブが送信します。冪等キーは 1 回の操作に付ける一意の番号で、同じ番号が再度来ても 1 回だけ処理します。"],
+          why: ["邮件和业务数据在同一个事务里登记，不会出现“数据更新了但邮件没发”。RPA 的 POST 和业务邮件发送都必须带幂等键，重发也不会重复登记。", "メールと業務データを同じトランザクションで登録するため、「データは更新したがメールが出ていない」ことが起きません。RPA の POST と業務メールの送信には冪等キーが必須で、再送しても二重登録になりません。"] }
+      ]
+    },
+    {
+      t: ["五、AI、RPA 和业务", "5. AI・RPA・業務"],
+      items: [
+        { k: "Amazon Bedrock",
+          what: ["AWS 的生成式 AI 平台，可以调用多家的模型。", "AWS の生成 AI の基盤で、複数社のモデルを呼び出せます。"],
+          why: ["从报价单的 PDF 和 Excel 文件里读出数据，再和基准规则库对比、校验；另外做邮件分类。按用途选择模型，由 Backend 经 VPC Endpoint 调用。可用的区域和模型还要日产确认。", "見積書の PDF と Excel からデータを読み取り、基準ルールライブラリと照合して検証します。メールの分類にも使います。用途に応じてモデルを選び、Backend が VPC エンドポイント経由で呼びます。利用できるリージョンとモデルは日産様に確認中です。"] },
+        { k: "Amazon Textract ／ OCR ／ 信頼度",
+          what: ["Textract 是 AWS 的 OCR 服务，从图片或扫描件里识别文字，并返回坐标和置信度（有多大把握）。", "Textract は AWS の OCR サービスで、画像やスキャンから文字を読み取り、座標と信頼度（どの程度確かか）を返します。"],
+          why: ["扫描件 PDF 先用它识别文字。坐标用来在画面上标出数值的出处；置信度低的结果交给业务人员确认。", "スキャンの PDF は、まずこれで文字を読み取ります。座標は画面で値の根拠の位置を示すために使い、信頼度が低い結果は担当者が確認します。"] },
+        { k: "基準ルールライブラリ ／ 基准规则库",
+          what: ["校验报价单时用来对比的规则的集合。规则来自各供应商的 100 多种基准。", "見積書を検証するときに照合するルールの集まりです。ルールの元は、各サプライヤーの 100 種類以上の基準です。"],
+          why: ["规则是事先准备好的（前置化）：用 AI 从各供应商的 100 多种基准中提炼出规则，导入规则库。运行时，AI 从报价单的 PDF 和 Excel 文件里读出数据，再和规则库对比、校验。所以校验不是 AI 每次临时判断，而是和定好的规则对比。", "ルールは事前に用意します。各サプライヤーの 100 種類以上の基準から AI でルールを抽出し、ライブラリに取り込んでおきます。実行時は、AI が見積書の PDF と Excel からデータを読み取り、ライブラリと照合して検証します。そのため、検証のたびに AI がその場で判断するのではなく、決まったルールと照合します。"] },
+        { k: "GTOP",
+          what: ["日产的采购系统。没有 API，只能通过画面操作。", "日産様の調達システムです。API がなく、画面からのみ操作できます。"],
+          why: ["案件数据的获取、RFQ 发行、投标价格确认、RFQ 审批都在这里进行。因为没有 API，所以由 RPA 操作画面。SAM 也在 GTOP 画面上审批。", "案件データの取得、RFQ の発行、入札価格の確認、RFQ の承認はここで行います。API がないため、RPA が画面を操作します。SAM も GTOP の画面で承認します。"] },
+        { k: "RPA ／ UiPath ／ 有人実行",
+          what: ["RPA 是让程序代替人操作画面的技术。UiPath 是 RPA 产品。有人运行（Attended）是由人启动、在人登录的电脑上运行；Orchestrator 是集中管理机器人的服务器。", "RPA は、人の代わりにプログラムが画面を操作する技術です。UiPath は RPA 製品です。有人実行（Attended）は、人が起動し、人がログインした端末で動かす方式です。Orchestrator は、ロボットを集中管理するサーバーです。"],
+          why: ["本系统是有人运行：业务人员登录 VDI 后启动 UiPath，不使用 Orchestrator。机器人启动后自己向 API 领取处理对象。", "本システムは有人実行です。担当者が VDI にログインして UiPath を起動し、Orchestrator は使いません。起動したロボットが、自分から API に処理対象を取りに行きます。"] },
+        { k: "VDI", full: "Virtual Desktop Infrastructure",
+          what: ["虚拟桌面。日产管理的 Windows 桌面环境。", "仮想デスクトップです。日産様が管理する Windows のデスクトップ環境です。"],
+          why: ["GTOP 和平台都只能从日产网络内访问，所以业务人员的浏览器和 RPA 都在 VDI 上运行。", "GTOP もプラットフォームも日産ネットワーク内からしか使えないため、担当者のブラウザも RPA も VDI 上で動かします。"] },
+        { k: "RFQ ／ Buyer ／ SAM",
+          what: ["RFQ 是报价请求（Request for Quotation）。Buyer 是日产的采购担当。SAM 是审批人。", "RFQ は見積依頼（Request for Quotation）です。Buyer は日産様の購買担当です。SAM は承認者です。"],
+          why: ["业务流程是：收到报价单 → RFQ 发行 → RFQ 审批和 SAM 审批。Buyer 用邮件联络，SAM 在 GTOP 审批，两者都不登录平台。", "業務の流れは、見積書の受領 → RFQ 発行 → RFQ 承認・SAM 承認です。Buyer はメールで連絡し、SAM は GTOP で承認します。どちらもプラットフォームにはサインインしません。"] },
+        { k: "行ロック（SKIP LOCKED）",
+          what: ["数据库的功能：一条数据被一个处理占用时，其他处理跳过它。", "データベースの機能で、ある行を 1 つの処理が使っている間、他の処理はその行を飛ばします。"],
+          why: ["RPA 领取处理对象时用它，保证同一件案件不会被两个机器人同时领取。机器人中途停止时，锁会在 30 分钟后自动解除。", "RPA が処理対象を取り出すときに使い、同じ案件を 2 つのロボットが同時に取らないようにします。ロボットが途中で止まった場合、ロックは 30 分で自動的に解除されます。"] },
+        { k: "REST ／ JSON ／ OpenAPI",
+          what: ["REST 是用 HTTP 设计 API 的常见方式。JSON 是数据格式。OpenAPI 是描述 API 的标准格式（哪些路径、输入输出是什么）。", "REST は HTTP で API を設計する一般的な方式です。JSON はデータの形式です。OpenAPI は API（パス、入出力）を記述する標準の形式です。"],
+          why: ["平台的 136 个 API 都是 REST 和 JSON。用 OpenAPI 3 定义后可以直接登记到 API Gateway，详细设计的 HTML 也从同一份数据生成。", "プラットフォームの 136 本の API はすべて REST と JSON です。OpenAPI 3 で定義して API Gateway に登録でき、詳細設計の HTML も同じ元データから作っています。"] }
+      ]
+    },
+    {
+      t: ["六、日产审查用语", "6. 日産様の審査の用語"],
+      items: [
+        { k: "ERB",
+          what: ["日产的架构评审会。用规定的 ERB 资料（PowerPoint）说明方案并接受审查。", "日産様のアーキテクチャの審査会です。所定の ERB 資料（PowerPoint）で方式を説明し、審査を受けます。"],
+          why: ["本平台上线前要通过。我方资料是 ERB Review Document v4；讲解时用架构 HTML。", "本プラットフォームの稼働前に通過が必要です。こちらの資料は ERB Review Document v4 で、説明にはアーキテクチャ HTML を使います。"] },
+        { k: "TOFFEE2 ／ AppID ／ DTS ／ SCORE ／ VRA ／ IS0 ／ GRC",
+          what: ["日产内部的用语，出现在 ERB 模板里。我方只知道它们在模板里的用途：AppID 和 TOFFEE2 是应用的登记信息（数据分类、是否面向互联网、有无个人信息等）；DTS 是技术和产品的认可状态；SCORE 是一种需要申请的手续；VRA 是对供应商的风险评估；IS0 和 GRC 是日产的担当部门。正式的含义请向日产确认。", "日産様の社内用語で、ERB のテンプレートに出てきます。こちらが把握しているのはテンプレート上の用途だけです。AppID と TOFFEE2 はアプリの登録情報（データ区分、インターネット公開の有無、個人情報の有無など）、DTS は技術・製品の認定状況、SCORE は申請が必要な手続き、VRA はベンダーのリスク評価、IS0 と GRC は日産様の担当部署です。正式な意味は日産様にご確認ください。"],
+          why: ["ERB 资料里这些栏目大多还是 TBD，要日产提供或判定（确认事项 E3、E7、E9）。被问到时不要猜，直接请日产指示。", "ERB 資料のこれらの欄は多くが TBD で、日産様からの提供・判定が必要です（確認事項 E3・E7・E9）。聞かれたときは推測せず、日産様のご指示をお願いします。"] }
+      ]
+    }
+  ]
+};
+
+// Mock review by three reviewers. st: ok = we can answer, part = we can answer part of it, open = needs confirmation. Pairs are [zh, ja].
+DATA.mock = {
+  intro: [
+    "假设审查委员会有 3 位委员，各看一个方面。这是我们根据 ERB 模板的栏目和 12/21 实际被问到的问题做的推测，不是日产给的名单。每个问题标了现在能回答到什么程度。",
+    "審査委員が 3 名で、それぞれ別の観点を見ると仮定した模擬審査です。ERB テンプレートの項目と、12/21 に実際にいただいた質問から推測したもので、日産様から提示された名簿ではありません。質問ごとに、現時点でどこまで回答できるかを付けています。"
+  ],
+  revs: [
+    {
+      id: "A",
+      t: ["委员 A：基础设施和网络（NEXUS、防火墙）", "委員 A：インフラ・ネットワーク（NEXUS・FW）"],
+      focus: [
+        ["通信的方向和端口，防火墙要开什么", "通信の向きとポート、FW で何を開けるか"],
+        ["是否符合 NEXUS A2-1 标准，哪里和模板不同", "NEXUS A2-1 の標準どおりか、テンプレートと違う箇所はどこか"],
+        ["去 Microsoft 365 的出站路线", "Microsoft 365 への出口の経路"],
+        ["可用性、故障时的动作、环境和发布", "可用性、障害時の動作、環境とリリース"],
+        ["12/21 氏家先生、伊藤先生的问题属于这一类", "12/21 の氏家様・伊藤様のご質問はこの観点です"]
+      ],
+      items: [
+        { st: "ok", ref: "ERB 11 章",
+          q: ["所有通信的方向和端口能一览吗？", "すべての通信の向きとポートを一覧で示せますか。"],
+          a: ["能。进入平台的只有日产网络（VDI 的浏览器和 RPA）经 Direct Connect 到两个 ALB，HTTPS 443。平台向外的只有 Backend 到 Microsoft 365（graph.microsoft.com、login.microsoftonline.com），HTTPS 443。VPC 内部是 Backend → Aurora 的 TCP 5432（TLS），以及经 VPC Endpoint 调用 AWS 服务的 HTTPS 443。没有从外部主动连进来的通信。ERB 的接口一览里逐条写了。",
+              "はい。入ってくる通信は、日産ネットワーク（VDI のブラウザと RPA）から Direct Connect 経由で 2 つの ALB への HTTPS 443 だけです。外へ出る通信は、Backend から Microsoft 365（graph.microsoft.com、login.microsoftonline.com）への HTTPS 443 だけです。VPC 内は、Backend から Aurora への TCP 5432（TLS）と、VPC エンドポイント経由の AWS サービスへの HTTPS 443 です。外部から接続してくる通信はありません。ERB のインターフェース一覧に 1 件ずつ記載しています。"] },
+        { st: "part", ref: "Q10・Q21",
+          q: ["和 A2-1 模板相比，有哪些不同或追加？", "A2-1 テンプレートと比べて、違う点や追加した点はありますか。"],
+          a: ["入口到数据库的结构完全照模板，没有增减层。我方追加的有 3 点：① RPA 用 client credentials 向 Cognito 取令牌；② Backend 到 Microsoft 365 的出站通信；③ Backend 调用的 AWS 服务（Bedrock、Textract、Secrets Manager、KMS、Verified Permissions）。其中 ① 和 ② 需要 NEXUS 确认，已列入确认事项。",
+              "入口からデータベースまでの構成はテンプレートどおりで、層の追加・削除はありません。こちらで追加したのは 3 点です。1 つ目は RPA が client credentials で Cognito からトークンを取得すること、2 つ目は Backend から Microsoft 365 への通信、3 つ目は Backend が呼ぶ AWS サービス（Bedrock、Textract、Secrets Manager、KMS、Verified Permissions）です。1 つ目と 2 つ目は NEXUS の確認が必要で、確認事項に入れています。"] },
+        { st: "open", ref: "Q26・確認事項 4",
+          q: ["AWS 到 Microsoft 365 的出站走 NAT 还是日产的代理？", "AWS から Microsoft 365 への通信は、NAT と日産のプロキシのどちらを通りますか。"],
+          a: ["还没有定，按 NEXUS 的标准。我方能确定的是：发起方只有 Backend，目的地只有 2 个域名，端口 443，Microsoft 365 不会连进来。路线请 NEXUS 指定。这条路线定得晚的话 Graph 的处理无法测试，所以希望尽早确定并在 DEV 环境验证。",
+              "まだ決まっていません。NEXUS の標準に従います。こちらで確定しているのは、開始側は Backend だけ、宛先は 2 つのドメインだけ、ポートは 443、Microsoft 365 側からの接続はない、という点です。経路は NEXUS にご指定をお願いします。決定が遅れると Graph の処理をテストできないため、早めに決めて DEV 環境で確認したいと考えています。"] },
+        { st: "part", ref: "Q16・確認事項 2",
+          q: ["VDI 上的 RPA 去 Cognito，要新开防火墙吗？", "VDI 上の RPA から Cognito へ、FW を新たに開ける必要がありますか。"],
+          a: ["路线和浏览器登录相同（DC FW → Direct Connect → NEXUS 共通 GD）。同一台 VDI 的浏览器登录时本来就访问这个目的地，所以大概率不用另开。还要确认的是这条规则是否也适用于 VDI 上的 RPA 程序。",
+              "経路はブラウザのサインインと同じです（DC FW → Direct Connect → NEXUS 共通 GD）。同じ VDI のブラウザもサインイン時に同じ宛先へ接続するため、新たな開放は不要な可能性が高いです。VDI 上の RPA にも同じルールが適用されるかは、確認をお願いしています。"] },
+        { st: "ok", ref: "Q27",
+          q: ["API Gateway 是托管服务，为什么画在私有子网里？", "API Gateway はマネージドサービスですが、なぜプライベートサブネット内に描いているのですか。"],
+          a: ["VPC 里实际存在的只有 VPC Endpoint。图上为了让请求路线容易看懂，把 API Gateway 画在了子网里，说明文字里已注明。如果 NEXUS 的标准图画在 VPC 外，我们照改。",
+              "VPC 内に実際にあるのは VPC エンドポイントだけです。経路が分かりやすいようにサブネット内に描いており、説明にもその旨を書いています。NEXUS の標準図で VPC の外に描いている場合は、それに合わせて修正します。"] },
+        { st: "part", ref: "ERB 13 章",
+          q: ["一个可用区出故障时会怎样？RTO、RPO 是多少？", "1 つの AZ に障害が起きた場合はどうなりますか。RTO・RPO は。"],
+          a: ["Frontend 和 Backend 各运行 2 个以上任务，分布在 2 个可用区，ALB、NLB 的健康检查会把请求只发给正常的任务，ECS 会自动替换故障的任务。Aurora 是多可用区的主备结构。RTO、RPO 的目标值还没有定，我方提案是 RTO 4 小时以内、RPO 最长 5 分钟，请日产决定。",
+              "Frontend と Backend はそれぞれ 2 タスク以上を 2 つの AZ に配置しています。ALB と NLB のヘルスチェックで正常なタスクだけに振り分け、ECS が故障したタスクを自動で入れ替えます。Aurora はマルチ AZ のマスター／スタンバイ構成です。RTO・RPO の目標値は未定で、こちらの提案は RTO 4 時間以内、RPO 最大 5 分です。日産様にご決定をお願いします。"] },
+        { st: "ok", ref: "ERB 12 章",
+          q: ["环境怎么划分？怎么发布？", "環境はどう分けますか。リリースの方法は。"],
+          a: ["dev、qa、prod 三个环境，每个环境各有一组子域名。代码放在 Bitbucket，按 dev、qa、main 分支对应。NEXUS 流水线负责构建、Veracode 扫描、推送镜像到 ECR、部署到 ECS。QA 和生产要走申请审批（Promotion）。滚动部署，不停机。",
+              "dev・qa・prod の 3 環境で、環境ごとにサブドメインを 1 組用意します。コードは Bitbucket に置き、dev・qa・main のブランチが各環境に対応します。NEXUS パイプラインがビルド、Veracode スキャン、ECR へのイメージ登録、ECS へのデプロイを行います。QA と本番は申請と承認（Promotion）が必要です。ローリングデプロイで停止はありません。"] },
+        { st: "open", ref: "確認事項 E7",
+          q: ["Bedrock 用哪个区域？数据会不会出日本？", "Bedrock はどのリージョンを使いますか。データが日本の外に出ることはありますか。"],
+          a: ["区域和可用的模型还没有定，ERB 里写的是 TBD。要请日产告知允许使用的 AWS 区域，以及 Bedrock、Textract 的 DTS 状态。在确定之前不能回答数据所在地。",
+              "リージョンと利用できるモデルは未定で、ERB では TBD としています。利用してよい AWS リージョンと、Bedrock・Textract の DTS の状況を日産様に教えていただく必要があります。決まるまで、データの所在については回答できません。"] },
+        { st: "part", ref: "ERB Security",
+          q: ["没有 WAF 可以吗？", "WAF がなくても問題ありませんか。"],
+          a: ["平台不对互联网公开，只能从日产网络经 Direct Connect 访问，所以按 A2-1 的结构没有放 WAF。所有 API 都要通过 API Gateway 的令牌检查。如果 NEXUS 的标准要求内部系统也放 WAF，我们照办。",
+              "プラットフォームはインターネットに公開せず、日産ネットワークから Direct Connect 経由でのみアクセスできます。そのため、A2-1 の構成どおり WAF は置いていません。すべての API は API Gateway のトークン検証を通ります。NEXUS の標準で社内システムにも WAF が必要な場合は、それに従います。"] }
+      ]
+    },
+    {
+      id: "B",
+      t: ["委员 B：信息安全（认证、授权、数据保护）", "委員 B：情報セキュリティ（認証・認可・データ保護）"],
+      focus: [
+        ["谁能登录，MFA 是否符合规定", "誰がサインインできるか、MFA は規定を満たすか"],
+        ["最小权限：Graph 的权限、服务账号、RPA 的权限", "最小権限：Graph の権限、サービスアカウント、RPA の権限"],
+        ["密钥和令牌放在哪里、怎么轮换", "シークレットとトークンの保管場所とローテーション"],
+        ["数据分类、加密、送给 AI 的数据", "データ区分、暗号化、AI に渡すデータ"],
+        ["审计日志、漏洞对应", "監査ログ、脆弱性への対応"]
+      ],
+      items: [
+        { st: "part", ref: "Q6・確認事項 E4・E5",
+          q: ["Genpact 的用户怎么认证？MFA 满足二要素规则吗？", "Genpact の利用者はどのように認証しますか。MFA は 2 要素認証のルールを満たしますか。"],
+          a: ["走 NEXUS 共通认证，在 GD IDP 用日产 ID、密码和 MFA 登录。Genpact 用户以协力公司 ID 登记，平台不保存密码。GD IDP 的 MFA 是否满足日产的二要素规则，要请日产确认。",
+              "NEXUS 共通認証を使い、GD IDP で日産の ID・パスワードと MFA でサインインします。Genpact の利用者は協力会社の ID として登録し、プラットフォームはパスワードを保持しません。GD IDP の MFA が日産様の 2 要素認証のルールを満たすかは、ご確認をお願いしています。"] },
+        { st: "ok", ref: "確認事項 10",
+          q: ["Graph 的权限里有 Sites.ReadWrite.All，范围是不是太大？", "Graph の権限に Sites.ReadWrite.All がありますが、範囲が広すぎませんか。"],
+          a: ["用的是委托访问，实际能访问的范围 = 授权的权限和服务账号本人权限的重合部分。服务账号只加入 AS 专用站点和指定的共享邮箱，所以其他站点和邮箱访问不到。这是 12/14 评审时定下的方式。连接测试画面可以确认当前的权限。",
+              "委任アクセスのため、実際にアクセスできる範囲は「許可した権限」と「サービスアカウント自身の権限」が重なる部分だけです。サービスアカウントは AS 専用サイトと指定の共有メールボックスにだけ追加するため、他のサイトやメールボックスにはアクセスできません。12/14 のレビューで決まった方式です。現在の権限は接続テストの画面で確認できます。"] },
+        { st: "ok", ref: "ERB リスク",
+          q: ["服务账号的密码每 60 天变更，那时会怎样？令牌怎么保管？", "サービスアカウントのパスワードは 60 日ごとに変わりますが、そのときどうなりますか。トークンの保管方法は。"],
+          a: ["密码变更后刷新令牌失效。平台提前 7 天通知；失效时发告警，暂停 Graph 的任务；Admin 在画面上重新登录后恢复。收信从上次的位置继续，待发送的邮件留在队列里，不会丢。刷新令牌用 KMS 的数据密钥加密后存在 Aurora，应用证书放在 Secrets Manager。",
+              "パスワードの変更でリフレッシュトークンが失効します。プラットフォームは 7 日前に通知し、失効時はアラームを出して Graph のジョブを一時停止します。Admin が画面から再度サインインすると復旧します。受信は前回の位置から続け、送信待ちのメールはキューに残るため、失われません。リフレッシュトークンは KMS のデータキーで暗号化して Aurora に保存し、アプリ証明書は Secrets Manager に置きます。"] },
+        { st: "part", ref: "Q13・確認事項 3",
+          q: ["RPA 的密钥放在 VDI 上，泄露了怎么办？怎么轮换？", "RPA のシークレットを VDI に置いていますが、漏えいした場合は。ローテーションの方法は。"],
+          a: ["密钥存在 Windows 凭据管理器里，不放文件。即使泄露，这个客户端也只能调用 RPA 用的 API，而且只能从日产网络内访问。所有调用都有审计日志。发放和轮换由 NEXUS 负责，具体方法还要和 NEXUS 确认。",
+              "シークレットは Windows 資格情報マネージャーに保管し、ファイルには置きません。万一漏えいしても、このクライアントは RPA 用 API だけを呼べ、日産ネットワーク内からしかアクセスできません。すべての呼び出しを監査ログに記録します。発行とローテーションは NEXUS の担当で、方法は NEXUS に確認します。"] },
+        { st: "part", ref: "Q31・確認事項 15・E2",
+          q: ["授权是怎么做的？策略由谁管理？", "認可はどのように行いますか。ポリシーは誰が管理しますか。"],
+          a: ["Backend 每次收到请求都问 Verified Permissions。规则有 3 条：Admin 全部功能；Business User 业务功能，不能管理 Graph 连接；RPA 只能调用 RPA 用的 API。策略库由谁创建和管理还没有定，要和 NEXUS 确认。",
+              "Backend がリクエストごとに Verified Permissions に問い合わせます。ルールは 3 つで、Admin は全機能、Business User は業務機能（Graph 接続の管理は不可）、RPA は RPA 用 API だけです。ポリシーストアの作成と管理の担当は未定で、NEXUS に確認します。"] },
+        { st: "open", ref: "確認事項 E3・E7・E9",
+          q: ["数据分类是什么？有个人信息吗？送给 AI 的数据会被拿去训练吗？", "データ区分は何ですか。個人情報は含まれますか。AI に渡したデータは学習に使われますか。"],
+          a: ["数据分类和是否含个人信息要由日产判定（TOFFEE2 的登记内容），现在 ERB 里是 TBD。送给 AI 的是报价单和邮件的内容，只在 AWS 的 Bedrock 和 Textract 里处理。按 AWS 公开的说明，Bedrock 不会用客户的输入输出训练模型，也不提供给模型的提供方；是否可以使用，以日产的 DTS 和 VRA 的判定为准。",
+              "データ区分と個人情報の有無は日産様のご判定が必要で（TOFFEE2 の登録内容）、ERB では TBD としています。AI に渡すのは見積書とメールの内容で、AWS の Bedrock と Textract の中だけで処理します。AWS の公開情報では、Bedrock は利用者の入力と出力をモデルの学習に使わず、モデルの提供元にも渡しません。利用の可否は、日産様の DTS と VRA のご判定に従います。"] },
+        { st: "part", ref: "ERB Security",
+          q: ["审计日志记录什么？保存多久？", "監査ログには何を記録しますか。保存期間は。"],
+          a: ["应用的审计日志存在 Aurora：登录和登出、角色和权限的变更、授权被拒绝的判断、管理操作（Graph 连接、主数据）、RPA 的 API 调用。应用日志在 CloudWatch Logs，AWS 的操作记录在 CloudTrail（NEXUS）。保存期还没有定，按日产的规定设置。",
+              "アプリの監査ログは Aurora に保存します。サインイン・サインアウト、ロールと権限の変更、認可で拒否された判定、管理操作（Graph 接続、マスタ）、RPA の API 呼び出しが対象です。アプリのログは CloudWatch Logs、AWS の操作記録は CloudTrail（NEXUS）です。保存期間は未定で、日産様の規定に合わせて設定します。"] },
+        { st: "ok", ref: "Q33",
+          q: ["文件和数据放在哪里？加密了吗？", "ファイルとデータはどこに保存しますか。暗号化していますか。"],
+          a: ["报价单和邮件的文件本体放在日产的 SharePoint（AS 专用站点），数据库里只有 ID 和链接。数据库是 Aurora，存储和备份都用 KMS 加密。通信全部是 TLS。",
+              "見積書とメールのファイル本体は日産様の SharePoint（AS 専用サイト）に置き、データベースには ID とリンクだけを保存します。データベースは Aurora で、保存データとバックアップは KMS で暗号化します。通信はすべて TLS です。"] },
+        { st: "part", ref: "確認事項 E6",
+          q: ["漏洞扫描和补丁怎么做？", "脆弱性スキャンとパッチ適用はどのように行いますか。"],
+          a: ["代码在流水线里用 Veracode 扫描。操作系统和库的补丁通过重新构建镜像、滚动部署来应用，不停机。NEXUS 提供的终端防护和漏洞扫描是否覆盖 Fargate 的容器，还要确认。",
+              "コードはパイプラインの中で Veracode でスキャンします。OS とライブラリのパッチは、イメージを作り直してローリングデプロイで適用し、停止はありません。NEXUS が提供するエンドポイント保護と脆弱性スキャンが Fargate のコンテナも対象にするかは、確認が必要です。"] }
+      ]
+    },
+    {
+      id: "C",
+      t: ["委员 C：应用架构、运维和完成度", "委員 C：アプリケーション構成・運用・完成度"],
+      focus: [
+        ["设计做到什么程度，还有什么没定", "設計がどこまでできているか、未定の点は何か"],
+        ["API 的设计是否合理", "API の設計は妥当か"],
+        ["外部依赖：GTOP 和 RPA、Microsoft 365、AI", "外部への依存：GTOP と RPA、Microsoft 365、AI"],
+        ["运维：监控、故障时的处理", "運用：監視、障害時の対応"],
+        ["性能、用户数、第二期的扩展", "性能、利用者数、第 2 期の拡張"],
+        ["12/21 金先生的问题属于这一类", "12/21 の金様のご質問はこの観点です"]
+      ],
+      items: [
+        { st: "part", ref: "Q7",
+          q: ["设计完成了吗？还有哪些没定？", "設計は完了していますか。未定の点は何ですか。"],
+          a: ["架构、API 一览（136 条）、API 详细设计的草案和 OpenAPI 定义已经完成。没有定的有 3 类：① 需要 NEXUS 确认的（RPA 的 M2M 客户端、出站路线、备份设置、Verified Permissions 等）；② 需要日产决定的非功能目标（运行时间、RTO、RPO、用户数）；③ 报价单进入平台的方式（两个方案）。这些已整理成确认事项清单。",
+              "アーキテクチャ、API 一覧（136 本）、API 詳細設計の案、OpenAPI 定義は作成済みです。未定の点は 3 種類あります。1 つ目は NEXUS の確認が必要な点（RPA の M2M クライアント、出口の経路、バックアップ設定、Verified Permissions など）、2 つ目は日産様に決めていただく非機能の目標（稼働時間、RTO、RPO、利用者数）、3 つ目は見積書の受付方法（2 案）です。確認事項の一覧にまとめています。"] },
+        { st: "part", ref: "Q2・確認事項 E10",
+          q: ["为什么 GTOP 要用 RPA？GTOP 的画面改了怎么办？", "なぜ GTOP に RPA を使うのですか。GTOP の画面が変わった場合は。"],
+          a: ["GTOP 没有 API，只能操作画面。画面的定位信息在 UiPath 里管理。处理失败时机器人向平台报告失败，案件转为人工处理并告警，不会卡住。GTOP 变更时要做回归测试，为此需要 GTOP 的测试环境，已请日产提供。",
+              "GTOP には API がなく、画面操作しかできないためです。画面の位置情報（セレクター）は UiPath の中で管理します。処理に失敗した場合は、ロボットがプラットフォームに失敗を報告し、案件は手作業の対応に切り替えてアラームを出します。処理が止まったままにはなりません。GTOP の変更時には回帰テストが必要で、そのために GTOP のテスト環境をお願いしています。"] },
+        { st: "ok", ref: "Q11",
+          q: ["机器人是人启动的，人不在的时候处理会不会积压？", "ロボットは人が起動しますが、人がいないときに処理が滞留しませんか。"],
+          a: ["是有人运行，业务人员上班后启动。没启动期间，处理对象在平台里保持等待状态，不会丢。积压由定时任务检测并显示在画面上。机器人中途停止时，锁会在 30 分钟后自动解除，这件案件会重新成为处理对象。",
+              "有人実行で、担当者が業務開始時に起動します。起動していない間、処理対象はプラットフォームに「待ち」のまま残り、失われません。滞留は定期ジョブで検知し、画面に表示します。ロボットが途中で止まった場合、ロックは 30 分で自動的に解除され、その案件は再び処理の対象になります。"] },
+        { st: "ok", ref: "ERB リスク",
+          q: ["重复处理、重复发邮件怎么防止？", "二重処理やメールの二重送信はどう防ぎますか。"],
+          a: ["RPA 领取时用数据库的行锁，同一件不会被领两次。RPA 的 POST 和邮件发送都带幂等键，重发也只处理一次。邮件先登记到发信队列，再逐件发送。收信按邮件的唯一 ID 去重。定时任务和令牌更新用数据库锁，部署期间新旧任务同时运行也不会重复执行。",
+              "RPA の取得にはデータベースの行ロックを使い、同じ案件を 2 回取り出しません。RPA の POST とメール送信には冪等キーを付け、再送しても 1 回だけ処理します。メールは送信キューに登録してから 1 件ずつ送信します。受信はメールの一意の ID で重複を除きます。定期ジョブとトークン更新には DB ロックを使い、デプロイ中に新旧のタスクが同時に動いても重複実行しません。"] },
+        { st: "part", ref: "ERB リスク",
+          q: ["AI 读错了怎么办？准确率是多少？", "AI が読み間違えた場合は。精度はどの程度ですか。"],
+          a: ["AI 的结果不直接生效，由业务人员在画面上核对后才确认。AI 读出的数据还会和基准规则库对比、校验，校验结果显示在画面上。置信度低的结果会标出来；画面上能看到数值在原文件里的位置。准确率的目标值现在没有定，需要用实际的报价单测试后再提出。",
+              "AI の結果はそのまま確定せず、担当者が画面で確認してから確定します。AI が読み取ったデータは基準ルールライブラリと照合して検証し、検証結果を画面に表示します。信頼度が低い結果は目立つように表示し、値が元のファイルのどこにあるかも画面で確認できます。精度の目標値は現時点で決めておらず、実際の見積書でテストしたうえでご提示します。"] },
+        { st: "part", ref: "用語解説：基準ルールライブラリ",
+          q: ["校验用的规则从哪里来？基准变了以后怎么更新？", "検証に使うルールはどこから来ますか。基準が変わった場合はどう更新しますか。"],
+          a: ["规则事先准备好，放在基准规则库里：用 AI 从各供应商的 100 多种基准中提炼出规则，再导入规则库。运行时，AI 从报价单的 PDF 和 Excel 文件里读出数据，和规则库对比、校验，不是每次临时判断。基准变更时规则库的更新步骤和担当，现在的设计资料里还没有写，会后整理后回答。",
+              "ルールは事前に用意し、基準ルールライブラリに入れておきます。各サプライヤーの 100 種類以上の基準から AI でルールを抽出し、ライブラリに取り込みます。実行時は、AI が見積書の PDF と Excel からデータを読み取り、ライブラリと照合して検証します。検証のたびにその場で判断するものではありません。基準が変わったときのライブラリの更新手順と担当は、現在の設計資料にはまだ記載しておらず、整理のうえ後日ご回答します。"] },
+        { st: "part", ref: "ERB 13 章",
+          q: ["监控什么？出故障时怎么知道、谁来处理？", "何を監視しますか。障害はどう検知し、誰が対応しますか。"],
+          a: ["监控任务的存活、API 的错误、CPU 和内存、后台任务的失败、Graph 令牌的状态，用 CloudWatch 告警。告警不通过 Graph 的邮件发送。告警的通知方式按 NEXUS 的标准；接收人和运维的分工还没有定，要和日产商定。",
+              "タスクの死活、API のエラー、CPU とメモリ、ジョブの失敗、Graph トークンの状態を監視し、CloudWatch のアラームで検知します。アラームに Graph のメールは使いません。通知の方法は NEXUS の標準に従います。通知先と運用の分担は未定で、日産様とご相談して決めます。"] },
+        { st: "open", ref: "確認事項 E8",
+          q: ["用户数多少？性能目标和费用呢？", "利用者数は何名ですか。性能の目標と費用は。"],
+          a: ["用户数和运行时间要请日产业务部门提供，ERB 里是 TBD。性能的提案是 90% 的请求在 3 秒以内响应。费用的估算不在这份资料里，用户数和处理量确定后另行提交。",
+              "利用者数と稼働時間は日産様の業務部門からのご提供が必要で、ERB では TBD としています。性能の提案は、90 % のリクエストで 3 秒以内の応答です。費用の見積りは本資料には含めておらず、利用者数と処理量が決まり次第、別途ご提出します。"] },
+        { st: "part", ref: "確認事項 6～13",
+          q: ["第二期邮箱和站点增加时，架构要改吗？", "第 2 期でメールボックスとサイトが増えた場合、構成を変える必要がありますか。"],
+          a: ["架构不用改。追加时只要把服务账号加到新的邮箱和站点，Entra ID 的授权不变。平台侧现在按 1 个邮箱、1 个站点设计，多个邮箱和站点的配置要在第二期的设计里补。处理量增加时可以增加 ECS 的任务数。申请的流程想请日产告知。",
+              "構成の変更は不要です。追加するときは、サービスアカウントを新しいメールボックスとサイトに追加するだけで、Entra ID の許可は変わりません。プラットフォーム側は現在メールボックス 1 つ、サイト 1 つの前提で設計しており、複数への対応は第 2 期の設計で追加します。処理量が増えた場合は ECS のタスク数を増やせます。申請の手続きについては、ご教示をお願いしています。"] },
+        { st: "ok", ref: "Q3・Q32",
+          q: ["为什么分成 Frontend 和 Backend 两个服务？Frontend 为什么还要服务器端？", "なぜ Frontend と Backend の 2 つのサービスに分けているのですか。Frontend になぜサーバ側が必要ですか。"],
+          a: ["这是 A2-1 模板的结构。模板的第 6 步写明，令牌只能在 Frontend ECS 的服务器端取到，所以 Frontend 需要服务器端的部分，把令牌交给浏览器里的 React。Frontend 不连数据库，不放业务逻辑，自己也不调用 Backend。业务处理和数据全部在 Backend。",
+              "A2-1 テンプレートの構成です。テンプレートの手順 6 に、トークンは Frontend ECS のサーバ側でのみ取得できるとあります。そのため Frontend にサーバ側の部分があり、ブラウザの React にトークンを渡します。Frontend はデータベースに接続せず、業務ロジックも持たず、自身は Backend を呼びません。業務処理とデータはすべて Backend にあります。"] },
+        { st: "part", ref: "Q25",
+          q: ["报价单是怎么进入平台的？", "見積書はどのようにプラットフォームに入りますか。"],
+          a: ["有两个方案，还没有定。现在说明的是：业务人员把报价单存到 SharePoint 的 AS 专用站点，在画面上指定导入。另一个方案是平台自动读取共享邮箱里的报价邮件并建立案件。两个方案对应的 API 都留在一览里，定下来后再整理。",
+              "2 つの案があり、まだ決めていません。現在ご説明しているのは、担当者が見積書を SharePoint の AS 専用サイトに保存し、画面から取込みを指定する方式です。もう 1 つは、共有メールボックスの見積メールをプラットフォームが自動で読み込み、案件を作成する方式です。両方の案に対応する API を一覧に残しており、決まり次第整理します。"] }
+      ]
+    }
+  ]
+};
+
+// Summary tab. The mock-review counts at the top are computed from DATA.mock. Pairs are [zh, ja].
+DATA.sum = {
+  blocks: [
+    {
+      t: ["会上要传达的 3 件事", "会議で伝える 3 つのこと"],
+      lead: ["不管被问到什么，回答都往这 3 点上靠。", "どの質問でも、回答はこの 3 点に結び付けます。"],
+      items: [
+        { t: ["照 NEXUS A2-1 标准做，不自建认证", "NEXUS A2-1 の標準どおりで、認証は自作しない"],
+          zh: "入口到数据库的结构完全照模板。登录交给 NEXUS 共通认证和 GD IDP，平台没有登录画面，也不接触密码。应用侧只做授权。",
+          ja: "入口からデータベースまでの構成はテンプレートどおりです。サインインは NEXUS 共通認証と GD IDP に任せ、プラットフォームはログイン画面を持たず、パスワードも扱いません。アプリ側は認可だけを行います。" },
+        { t: ["通信单向、入口固定、权限最小", "通信は片方向、入口は固定、権限は最小"],
+          zh: "进来的只有日产网络到两个 ALB 的 443；出去的只有 Backend 到 Microsoft 365 两个域名的 443。没有从外部主动连进来的通信。Graph 只有 4 个权限，范围靠服务账号限制；RPA 只能调 RPA 用的 API。",
+          ja: "入ってくる通信は、日産ネットワークから 2 つの ALB への 443 だけです。出ていく通信は、Backend から Microsoft 365 の 2 つのドメインへの 443 だけです。外部から接続してくる通信はありません。Graph の権限は 4 つだけで、範囲はサービスアカウントで制限します。RPA は RPA 用 API だけを呼べます。" },
+        { t: ["没定的事项已经列清，逐项确认", "未定の事項は一覧にしており、1 件ずつ確認する"],
+          zh: "不隐瞒没定的地方。需要 NEXUS 确认的、需要日产决定的、我方还要做的，分别列在清单里，会后发给日产。",
+          ja: "未定の点は隠しません。NEXUS の確認が必要な点、日産様に決めていただく点、こちらで対応する点を一覧に分けており、会議後に共有します。" }
+      ]
+    },
+    {
+      t: ["最可能被追问的 6 个点", "追加で聞かれやすい 6 つの点"],
+      lead: ["模拟审查里 3 位委员都会碰到的地方。先说结论，再说依据。", "模擬審査で 3 名とも触れる箇所です。結論を先に、根拠を後に話します。"],
+      items: [
+        { t: ["RPA 的令牌（M2M 客户端）", "RPA のトークン（M2M クライアント）"],
+          zh: "结论：需要 Cognito 的令牌，因为 API Gateway 没有令牌就返回 401。依据：A2-1 第 7 步。弱点：client credentials 是我方提案，资料里没有，要 NEXUS 同意。备选是借用业务人员的登录会话。",
+          ja: "結論：Cognito のトークンが必要です。API Gateway はトークンがないと 401 を返すためです。根拠：A2-1 手順 7。弱い点：client credentials はこちらの提案で資料に記載がなく、NEXUS の同意が必要です。代替案は、担当者のサインイン済みセッションの利用です。" },
+        { t: ["Microsoft 365 的出站路线", "Microsoft 365 への出口の経路"],
+          zh: "结论：只有 Backend 出站，2 个域名，443。弱点：走 NAT 还是代理没有定。说法：按 NEXUS 标准，请指定。",
+          ja: "結論：外へ出るのは Backend だけで、宛先は 2 つのドメイン、ポートは 443 です。弱い点：NAT かプロキシかが未定です。話し方：NEXUS の標準に従いますので、ご指定をお願いします。" },
+        { t: ["Graph 的权限范围和 60 天密码变更", "Graph の権限の範囲と 60 日のパスワード変更"],
+          zh: "结论：委托访问，范围靠服务账号限制；密码变更后 Admin 重新登录，邮件不丢。这是 12/14 定下的方式，不要另提其他方案。",
+          ja: "結論：委任アクセスで、範囲はサービスアカウントで制限します。パスワード変更後は Admin が再度サインインし、メールは失われません。12/14 に決まった方式のため、他の方式は提案しません。" },
+        { t: ["数据分类和送给 AI 的数据", "データ区分と AI に渡すデータ"],
+          zh: "结论：分类要日产判定；AI 只用 AWS 的 Bedrock 和 Textract。弱点：区域、模型、DTS 状态都是 TBD。不要猜，请日产指示。",
+          ja: "結論：区分は日産様のご判定が必要です。AI は AWS の Bedrock と Textract だけを使います。弱い点：リージョン、モデル、DTS の状況がすべて TBD です。推測せず、ご指示をお願いします。" },
+        { t: ["非功能目标（RTO、RPO、用户数）", "非機能の目標（RTO・RPO・利用者数）"],
+          zh: "结论：结构上是 2 个可用区、Aurora 多可用区、每天增量每周全量保留 1 个月。目标值由日产决定，我方有提案值（RTO 4 小时、RPO 5 分钟、99.9%）。",
+          ja: "結論：構成は 2 つの AZ、Aurora マルチ AZ、バックアップは毎日の増分・週 1 回のフル・保持 1 か月です。目標値は日産様に決めていただき、こちらの提案値は RTO 4 時間、RPO 5 分、99.9 % です。" },
+        { t: ["设计的完成度", "設計の完成度"],
+          zh: "结论：API 一览和详细设计的草案已完成。没定的是 NEXUS 确认事项和报价单的受理方式。照实说，不要说“全部完成”。",
+          ja: "結論：API 一覧と詳細設計の案は作成済みです。未定なのは、NEXUS の確認事項と見積書の受付方法です。事実のとおりに伝え、「すべて完了」とは言いません。" }
+      ]
+    },
+    {
+      t: ["现在答不出的事项（照实说“确认后回复”）", "現時点で回答できない事項（「確認のうえ回答します」と伝える）"],
+      lead: ["这些在模拟审查里标为“待确认”。被问到时不要猜。", "模擬審査で「要確認」とした項目です。聞かれても推測しません。"],
+      items: [
+        { t: ["出站路线（NAT 还是代理）", "出口の経路（NAT／プロキシ）"],
+          zh: "等 NEXUS 指定。",
+          ja: "NEXUS のご指定を待ちます。" },
+        { t: ["Bedrock 的区域和模型、数据所在地", "Bedrock のリージョンとモデル、データの所在"],
+          zh: "等日产告知允许的区域和 DTS 状态。",
+          ja: "利用可能なリージョンと DTS の状況について、日産様からの回答を待ちます。" },
+        { t: ["数据分类、有无个人信息", "データ区分、個人情報の有無"],
+          zh: "要日产判定（TOFFEE2 的登记内容）。",
+          ja: "日産様のご判定が必要です（TOFFEE2 の登録内容）。" },
+        { t: ["用户数、运行时间、费用", "利用者数、稼働時間、費用"],
+          zh: "用户数和运行时间要日产提供；费用估算不在这份资料里。",
+          ja: "利用者数と稼働時間は日産様からのご提供が必要です。費用の見積りは本資料に含めていません。" },
+        { t: ["我方还没验证的技术点", "こちらで未検証の技術的な点"],
+          zh: "邮件发送后按幂等键取会话 ID 的处理（图上标着“要検証”）；Graph 时序图里附件大小的阈值（图上写 4 MB，还没和微软文档核对）；AI 的准确率目标。",
+          ja: "メール送信後に冪等キーで会話 ID を取得する処理（図に「要検証」と記載）、Graph シーケンス図の添付サイズの上限（図では 4 MB、Microsoft の資料と未照合）、AI の精度の目標値。" }
+      ]
+    },
+    {
+      t: ["回答时的规则", "回答するときのルール"],
+      items: [
+        { t: ["顺序：结论 → 依据 → 画面", "順番：結論 → 根拠 → 画面"],
+          zh: "先用一句话说结论，再说依据（A2-1 资料第几步，或 12/14、12/21 的决定），最后切到对应的标签页给对方看。",
+          ja: "まず 1 文で結論、次に根拠（A2-1 資料の手順、または 12/14・12/21 の決定）、最後に該当するタブを開いて見せます。" },
+        { t: ["答不出时的说法", "回答できないときの言い方"],
+          zh: "不要猜。用下面三句中的一句。",
+          ja: ["その点は確認のうえ、後日回答いたします。", "NEXUS の標準に従いますので、ご指定をお願いできますか。", "現時点では未定です。確認事項の一覧に入れて、次回ご報告します。"] },
+        { t: ["不要说的话", "言わないこと"],
+          zh: ["不提“应用权限”和“条件访问例外”（Graph 已定为委托访问）。", "不说“无人运行”“定时自动执行”（RPA 是有人运行）。", "不说 SAM 登录平台或用邮件回复审批（SAM 在 GTOP 审批）。", "不把还没确认的事说成已确定（RPA 的 M2M 客户端、出站路线、备份保留期）。", "不说 Frontend 调用 Backend（调用 API 的是浏览器里的 React）。"],
+          ja: ["「アプリケーション権限」「条件付きアクセスの例外」には触れない（Graph は委任アクセスで決定済み）。", "「無人実行」「定時の自動実行」とは言わない（RPA は有人実行）。", "SAM がプラットフォームにサインインする、メールの返信で承認する、とは言わない（SAM は GTOP で承認）。", "未確認の事項を決定済みのように言わない（RPA の M2M クライアント、出口の経路、バックアップの保持期間）。", "Frontend が Backend を呼ぶ、とは言わない（API を呼ぶのはブラウザ上の React）。"] }
+      ]
+    },
+    {
+      t: ["会后要做的事", "会議後に行うこと"],
+      items: [
+        { t: ["把确认事项清单发给日产", "確認事項の一覧を日産様に送付"],
+          zh: "「確認事項」标签页的 25 项（1～15、E1～E10）。发送前把日产当场回答的内容记上。",
+          ja: "「確認事項」タブの 25 項目（1～15、E1～E10）です。送付前に、会議中にいただいた回答を書き加えます。" },
+        { t: ["按回答修改资料", "回答に合わせて資料を修正"],
+          zh: "架构 HTML 和 ERB 都由脚本生成，改脚本后重新生成。Verified Permissions、出站路线、备份设置的答复会直接影响架构图。",
+          ja: "アーキテクチャ HTML と ERB はスクリプトで生成しているため、スクリプトを修正して再生成します。Verified Permissions、出口の経路、バックアップ設定の回答は、アーキテクチャ図に直接影響します。" },
+        { t: ["决定报价单的受理方式", "見積書の受付方法を決定"],
+          zh: "两个方案（存到 SharePoint 后在画面导入；自动读取共享邮箱的邮件）定下一个，然后整理 API 一览和状态模型。",
+          ja: "2 つの案（SharePoint に保存して画面から取込み／共有メールボックスのメールを自動取込み）から 1 つに決め、API 一覧と状態モデルを整理します。" }
+      ]
+    }
+  ]
+};
+
+(function () {
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const inl = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
+  const fmt = x => Array.isArray(x) ? "<ul>" + x.map(i => "<li>" + inl(i) + "</li>").join("") + "</ul>" : inl(x);
+  const pair = (zh, ja, cls) => `<div class="pair ${cls || ""}"><div class="ja" lang="ja"><span class="lg">日</span><div>${fmt(ja)}</div></div><div class="zh" lang="zh-CN"><span class="lg">中</span><div>${fmt(zh)}</div></div></div>`;
+  const bi = a => a[0] === a[1] ? `<span>${inl(a[0])}</span>` : `<span class="ja" lang="ja">${inl(a[1])}</span><span class="sep"> ／ </span><span class="zh" lang="zh-CN">${inl(a[0])}</span>`;
+  const lab = a => `<div class="lab">${bi(a)}</div>`;
+  const TABS = [
+    { id: "script", t: ["逐字稿", "台本"] }, { id: "ask", t: ["要问的问题", "確認事項"] }, { id: "qa", t: ["预计被问的问题", "想定問答"] },
+    { id: "terms", t: ["名词解说", "用語解説"] }, { id: "mock", t: ["模拟审查", "模擬審査"] }, { id: "sum", t: ["总结", "まとめ"] }
+  ];
+  const ST = { ok: ["能回答", "回答できる"], part: ["部分能回答", "一部回答できる"], open: ["待确认", "要確認"] };
+  const mmss = m => { const s = Math.round(m * 60); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+
+  const R = {
+    script() {
+      const d = DATA.script; let h = `<div class="card">${pair(d.intro[0], d.intro[1], "small")}</div>`;
+      d.parts.forEach(p => {
+        let acc = 0;
+        const total = p.secs.reduce((a, s) => a + s.min, 0), short = p.secs.reduce((a, s) => a + (s.opt ? 0 : s.min), 0);
+        h += `<h2>${bi(p.t)}</h2><div class="card"><div class="stat"><span class="tag">${bi(["朗读时间合计", "読み上げ時間 合計"])} ${mmss(total)}</span>`
+          + (short < total ? `<span class="tag opt">${bi(["去掉可省略的部分", "省略可を除く"])} ${mmss(short)}</span>` : "") + `</div>${pair(p.lead[0], p.lead[1], "small")}</div>`;
+        p.secs.forEach((s, i) => {
+          const from = acc; acc += s.min;
+          h += `<div class="card"><div class="hd"><span class="no">${p.id}-${i + 1}</span><span class="ttl">${bi(s.t)}</span>${s.opt ? `<span class="tag opt">${bi(["时间紧时可省略", "時間がなければ省略可"])}</span>` : ""}<span class="time">${mmss(from)} → ${mmss(acc)}</span></div>`
+            + lab(["此时的画面", "このときの画面"]) + pair(s.cue[0], s.cue[1], "small")
+            + lab(["要说的话", "話す内容"]) + pair(s.zh, s.ja, "say")
+            + (s.tip ? lab(["注意", "注意"]) + pair(s.tip[0], s.tip[1], "small") : "") + "</div>";
+        });
+      });
+      return h;
+    },
+    ask() {
+      const d = DATA.ask; let h = `<p class="lead">${bi(d.intro)}</p>`;
+      d.groups.forEach(g => {
+        h += `<h2>${bi(g.t)}</h2>`;
+        if (g.bg) h += `<div class="card">${lab(["背景（先讲这段再提问）", "背景（質問の前に説明）"])}${pair(g.bg[0], g.bg[1])}</div>`;
+        g.items.forEach(it => {
+          h += `<div class="card"><div class="hd"><span class="no">${esc(it.n)}</span><span class="ttl">${bi(it.t)}</span><span class="tag">${bi(["问谁", "確認先"])}：${bi(it.to)}</span></div>`
+            + pair(it.zh, it.ja, "say") + (it.note ? lab(["补充", "補足"]) + pair(it.note[0], it.note[1], "small") : "") + "</div>";
+        });
+      });
+      return h;
+    },
+    qa() {
+      const d = DATA.qa; let h = `<p class="lead">${bi(d.intro)}</p>`;
+      d.groups.forEach(g => {
+        h += `<h2>${bi(g.t)}</h2>`;
+        g.items.forEach(it => {
+          h += `<div class="card"><div class="hd"><span class="no">${esc(it.n)}</span>${it.who ? `<span class="tag">${esc(it.who)}</span>` : ""}</div>`
+            + pair(it.q[0], it.q[1], "q") + lab(["回答", "回答"]) + pair(it.zh, it.ja)
+            + (it.show ? lab(["给对方看的画面", "見せる画面"]) + pair(it.show[0], it.show[1], "small") : "") + "</div>";
+        });
+      });
+      return h;
+    },
+    terms() {
+      const d = DATA.terms; let h = `<p class="lead">${bi(d.intro)}</p>`;
+      d.cats.forEach(c => {
+        h += `<h2>${bi(c.t)}</h2>`;
+        c.items.forEach(it => {
+          h += `<div class="card"><div class="hd"><span class="ttl">${esc(it.k)}</span>${it.full ? `<span class="tag">${esc(it.full)}</span>` : ""}</div>`
+            + lab(["是什么", "何か"]) + pair(it.what[0], it.what[1]) + lab(["为什么用它（在本系统里做什么）", "なぜ使うか（本システムでの役割）"]) + pair(it.why[0], it.why[1]) + "</div>";
+        });
+      });
+      return h;
+    },
+    mock() {
+      const d = DATA.mock; let h = `<p class="lead">${bi(d.intro)}</p>`;
+      d.revs.forEach(r => {
+        const c = { ok: 0, part: 0, open: 0 }; r.items.forEach(i => c[i.st]++);
+        h += `<h2>${bi(r.t)}</h2><div class="card"><div class="stat">${["ok", "part", "open"].map(k => `<span class="tag ${k}">${bi(ST[k])} ${c[k]}</span>`).join("")}</div>`
+          + lab(["这位委员会看的方面", "この委員が見る観点"]) + pair(r.focus.map(f => f[0]), r.focus.map(f => f[1])) + "</div>";
+        r.items.forEach((it, i) => {
+          h += `<div class="card"><div class="hd"><span class="no">${r.id}-${i + 1}</span><span class="tag ${it.st}">${bi(ST[it.st])}</span>${it.ref ? `<span class="tag">${esc(it.ref)}</span>` : ""}</div>`
+            + pair(it.q[0], it.q[1], "q") + lab(["回答", "回答"]) + pair(it.a[0], it.a[1]) + "</div>";
+        });
+      });
+      return h;
+    },
+    sum() {
+      const d = DATA.sum; let h = "";
+      const all = { ok: 0, part: 0, open: 0 };
+      let rows = "";
+      DATA.mock.revs.forEach(r => {
+        const c = { ok: 0, part: 0, open: 0 }; r.items.forEach(i => { c[i.st]++; all[i.st]++; });
+        rows += `<tr><td>${bi(r.t)}</td><td>${r.items.length}</td><td><span class="tag ok">${c.ok}</span></td><td><span class="tag part">${c.part}</span></td><td><span class="tag open">${c.open}</span></td></tr>`;
+      });
+      h += `<h2>${bi(["模拟审查的结果", "模擬審査の結果"])}</h2><div class="card"><table><tr><th>${bi(["委员", "委員"])}</th><th>${bi(["问题数", "質問数"])}</th><th>${bi(ST.ok)}</th><th>${bi(ST.part)}</th><th>${bi(ST.open)}</th></tr>${rows}`
+        + `<tr><td><b>${bi(["合计", "合計"])}</b></td><td><b>${all.ok + all.part + all.open}</b></td><td><span class="tag ok">${all.ok}</span></td><td><span class="tag part">${all.part}</span></td><td><span class="tag open">${all.open}</span></td></tr></table></div>`;
+      d.blocks.forEach(b => {
+        h += `<h2>${bi(b.t)}</h2>`;
+        if (b.lead) h += `<p class="lead">${bi(b.lead)}</p>`;
+        b.items.forEach((it, i) => {
+          h += `<div class="card"><div class="hd"><span class="no">${i + 1}</span><span class="ttl">${bi(it.t)}</span></div>${pair(it.zh, it.ja)}</div>`;
+        });
+      });
+      return h;
+    }
+  };
+
+  let view = (location.hash || "").slice(1); if (!R[view]) view = "script";
+  let mode = "both"; try { mode = localStorage.getItem("prep1223.mode") || "both"; } catch (e) { }
+  const tabs = $("#tabs");
+  tabs.innerHTML = TABS.map(t => `<button data-v="${t.id}">${bi(t.t)}</button>`).join("");
+  function filter() {
+    const q = $("#q").value.trim().toLowerCase(); let n = 0;
+    document.querySelectorAll("#view .card").forEach(c => { const hit = !q || c.textContent.toLowerCase().includes(q); c.classList.toggle("hide", !hit); if (hit) n++; });
+    let e = $("#none"); if (e) e.remove();
+    if (!n) $("#view").insertAdjacentHTML("beforeend", `<div class="none" id="none">${bi(["没有符合的内容", "該当する項目がありません"])}</div>`);
+  }
+  function draw() {
+    document.body.className = "m-" + mode;
+    tabs.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === view));
+    document.querySelectorAll("#langs button").forEach(b => b.classList.toggle("on", b.dataset.m === mode));
+    $("#view").innerHTML = R[view](); filter();
+  }
+  tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; view = b.dataset.v; history.replaceState(null, "", "#" + view); $("#q").value = ""; draw(); window.scrollTo(0, 0); });
+  $("#langs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; mode = b.dataset.m; try { localStorage.setItem("prep1223.mode", mode); } catch (x) { } draw(); });
+  $("#q").addEventListener("input", filter);
+  draw();
+})();
+</script>
+</body>
+</html>
